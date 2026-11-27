@@ -35,6 +35,7 @@ const SESSION_MS = 12 * 60 * 60 * 1000
 const sessions = new Map() // SHA-256(token) -> expiration timestamp; cleared on restart.
 const loginFailures = new Map()
 const writeBudgets = new Map()
+const activityBudgets = new Map()
 
 
 function getIp(req) {
@@ -65,7 +66,7 @@ async function readBody(req) {
   let text = ''
   for await (const chunk of req) {
     text += chunk.toString('utf8')
-    if (text.length > 12000) throw error(413, 'Request too large')
+    if (text.length > 1000000) throw error(413, 'Request too large')
   }
   try { return JSON.parse(text) } catch { throw error(400, 'Invalid JSON') }
 }
@@ -97,6 +98,7 @@ function rateLimit(map, key, max, durationMs) {
   if (map.size > 2000) for (const [k, v] of map) if (v.until < now) map.delete(k)
   if (item.count > max) throw error(429, 'Too many requests; try later')
 }
+let teacherPages = []
 function readQuiz() {
   let parsed
   try { parsed = JSON.parse(fs.readFileSync(QUIZZES_PATH, 'utf8')) }
@@ -104,7 +106,12 @@ function readQuiz() {
   const quiz = parsed.quizzes?.[0]
   if (!quiz || !Array.isArray(quiz.questions) || !quiz.questions.length) throw error(503, 'Quiz is not configured')
   const quizKey = typeof quiz.id === 'string' && quiz.id.trim() ? quiz.id : String(quiz.title || 'jurassic-maths')
-  return { quiz, quizKey }
+  const questions = quiz.questions.flatMap(q => [
+    ...teacherPages.filter(p => p.anchor === String(q.id) && p.position === 'before').map(p => ({...p, type:'explanation', category:'Explication', answer:'', explanation:'', difficulty:0})),
+    q,
+    ...teacherPages.filter(p => p.anchor === String(q.id) && p.position === 'after').map(p => ({...p, type:'explanation', category:'Explication', answer:'', explanation:'', difficulty:0}))
+  ])
+  return { quiz: {...quiz, questions}, quizKey }
 }
 // Each attempt is stored as a JSONB document. Transactional row locks prevent
 // lost answers on concurrent requests and duplicate deliveries from the browser.
@@ -116,6 +123,17 @@ async function initDb() {
     started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     payload JSONB NOT NULL
   )`)
+  await pool.query(`CREATE TABLE IF NOT EXISTS homework_activity (
+    event_id TEXT PRIMARY KEY,
+    attempt_id TEXT NOT NULL REFERENCES homework_attempts(attempt_id) ON DELETE CASCADE,
+    kind TEXT NOT NULL CHECK (kind IN ('tab','window','away','question')),
+    question_id TEXT,
+    duration_ms INTEGER NOT NULL CHECK (duration_ms >= 0),
+    recorded_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  )`)
+  await pool.query('CREATE INDEX IF NOT EXISTS idx_homework_activity_attempt ON homework_activity(attempt_id)')
+  await pool.query('CREATE TABLE IF NOT EXISTS homework_settings (key TEXT PRIMARY KEY, value JSONB NOT NULL)')
+  teacherPages = (await pool.query("SELECT value FROM homework_settings WHERE key = 'pages'")).rows[0]?.value || []
   await pool.query('CREATE INDEX IF NOT EXISTS idx_homework_started_at ON homework_attempts(started_at DESC)')
 }
 async function getDb() {
@@ -123,23 +141,33 @@ async function getDb() {
   await pool.query(`DELETE FROM homework_attempts
     WHERE started_at < NOW() - ($1::integer * INTERVAL '1 day')`, [RETENTION_DAYS])
   const result = await pool.query('SELECT payload FROM homework_attempts ORDER BY started_at DESC')
-  return {attempts: result.rows.map(row => row.payload)}
+  const activity = await pool.query(`SELECT attempt_id, kind, question_id, COUNT(*)::integer AS count,
+    SUM(duration_ms)::double precision AS duration_ms FROM homework_activity GROUP BY attempt_id,kind,question_id`)
+  const signals = await pool.query(`SELECT attempt_id, kind, recorded_at FROM homework_activity
+    WHERE kind IN ('tab','window') ORDER BY recorded_at DESC`)
+  const byAttempt = new Map()
+  for (const row of activity.rows) {
+    if (!byAttempt.has(row.attempt_id)) byAttempt.set(row.attempt_id, {tabCount:0, windowCount:0, awayMs:0, questionMs:{}, events:[]})
+    const a=byAttempt.get(row.attempt_id)
+    if (row.kind==='tab') a.tabCount=row.count
+    if (row.kind==='window') a.windowCount=row.count
+    if (row.kind==='away') a.awayMs=row.duration_ms
+    if (row.kind==='question') a.questionMs[row.question_id]=row.duration_ms
+  }
+  for (const row of signals.rows) {
+    const a=byAttempt.get(row.attempt_id)
+    if (a && a.events.length < 200) a.events.push({kind:row.kind, at:row.recorded_at})
+  }
+  return {attempts: result.rows.map(row => ({...row.payload, activity:byAttempt.get(row.payload.attemptId) || null}))}
 }
 
 const validId = v => typeof v === 'string' && /^[a-zA-Z0-9_-]{10,100}$/.test(v)
-function checkedIdentity(body) {
-  if (!body || !validId(body.visitorId) || !validId(body.attemptId) ||
-      typeof body.quizKey !== 'string' || body.quizKey.length > 200) throw error(400, 'Invalid attempt data')
-  const { quiz, quizKey } = readQuiz()
-  if (body.quizKey !== quizKey) throw error(400, 'Unknown quiz')
-  return { quiz, quizKey }
-}
 function makeAttempt(body, ip, quiz, quizKey) {
   const now = new Date().toISOString()
   return {
     attemptId: body.attemptId, visitorId: body.visitorId, quizKey,
     quizTitle: String(quiz.title || quizKey).slice(0, 200),
-    totalQuestions: quiz.questions.length, startedAt: now, lastSeenAt: now,
+    totalQuestions: quiz.questions.filter(q => q.type !== 'explanation').length, pages: quiz.questions, visited: {}, startedAt: now, lastSeenAt: now,
     completedAt: null, firstIp: ip, lastIp: ip, answers: {},
   }
 }
@@ -167,7 +195,13 @@ async function persistAttempt(body, ip, quiz, quizKey, answerInfo = null) {
     }
     attempt.lastSeenAt = new Date().toISOString()
     attempt.lastIp = ip
-    if (answerInfo && !attempt.answers[answerInfo.questionId] && !attempt.completedAt) {
+    attempt.pages ||= quiz.questions
+    attempt.visited ||= {}
+    if (answerInfo && !attempt.completedAt) {
+      const next = attempt.pages.find(q => q.type === 'explanation' ? !attempt.visited[q.id] : !attempt.answers[q.id])
+      if (next && String(next.id) === answerInfo.questionId && next.type === 'explanation') {
+        attempt.visited[next.id] = true
+      } else if (next && String(next.id) === answerInfo.questionId && !attempt.answers[answerInfo.questionId]) {
       attempt.answers[answerInfo.questionId] = {
         correct: answerInfo.correct, answeredAt: new Date().toISOString(),
         submittedAnswer: answerInfo.submittedAnswer,
@@ -175,7 +209,8 @@ async function persistAttempt(body, ip, quiz, quizKey, answerInfo = null) {
         statement: answerInfo.statement,
         order: answerInfo.order,
       }
-      if (Object.keys(attempt.answers).length === attempt.totalQuestions) {
+      }
+      if (attempt.pages.every(q => q.type === 'explanation' ? attempt.visited[q.id] : attempt.answers[q.id])) {
         attempt.completedAt = new Date().toISOString()
       }
     }
@@ -202,7 +237,7 @@ function summary(db) {
       quizKey: attempt.quizKey, quizTitle: attempt.quizTitle,
       startedAt: attempt.startedAt, lastSeenAt: attempt.lastSeenAt,
       completedAt: attempt.completedAt, totalQuestions: attempt.totalQuestions,
-      answeredCount: answers.length, score,
+      answeredCount: answers.length, score, activity: attempt.activity ?? null,
       answers: answers.sort((a, b) => a.order - b.order),
     }
   }).sort((a, b) => b.startedAt.localeCompare(a.startedAt))
@@ -215,11 +250,11 @@ function csvField(value) {
 }
 function toCsv(attempts) {
   const cols = ['Date de début', 'Date de fin', 'Statut', 'Adresse IP', 'ID navigateur',
-    'Devoir', 'Réponses', 'Questions', 'Score', 'Pourcentage', 'Détail des réponses']
+    'Devoir', 'Réponses', 'Questions', 'Score', 'Pourcentage', 'Détail des réponses', 'Onglets masqués', 'Pertes de focus', 'Temps hors quiz (s)', 'Temps actif par question (s)']
   const rows = attempts.map(a => [a.startedAt, a.completedAt || '', a.completedAt ? 'Terminé' : 'En cours',
     a.ip, a.visitorId, a.quizTitle, a.answeredCount, a.totalQuestions, a.score,
     a.totalQuestions ? Math.round(100 * a.score / a.totalQuestions) : 0,
-    a.answers.map(x => `Q${x.order}: ${x.submittedAnswer ?? 'non conservée'} / ${x.expectedAnswer ?? '?'} (${x.correct ? 'juste' : 'faux'})`).join(' | ')])
+    a.answers.map(x => `Q${x.order}: ${x.submittedAnswer ?? 'non conservée'} / ${x.expectedAnswer ?? '?'} (${x.correct ? 'juste' : 'faux'})`).join(' | '), a.activity?.tabCount ?? '', a.activity?.windowCount ?? '', a.activity ? Math.round(a.activity.awayMs/1000) : '', Object.entries(a.activity?.questionMs || {}).map(([id,ms])=>`${id}: ${Math.round(ms/1000)}`).join(' | ')])
   return '\ufeff' + [cols, ...rows].map(row => row.map(csvField).join(',')).join('\r\n')
 }
 const MIME = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
@@ -293,31 +328,74 @@ async function handle(req, res) {
         'Content-Disposition':'attachment; filename="jurassic-maths-statistiques.csv"'})
       return res.end(toCsv(summary(db).attempts))
     }
-    if (['/api/attempt/start','/api/attempt/answer'].includes(pathname) && method === 'POST') {
-      const ip = getIp(req)
+    if (pathname === '/api/admin/pages' && method === 'GET') {
+      requireAdmin(req)
+      return json(res, 200, {pages:teacherPages, questions:readQuiz().quiz.questions.filter(q => q.type !== 'explanation').map(q => ({id:q.id, statement:q.statement}))})
+    }
+    if (pathname === '/api/admin/pages' && method === 'POST') {
+      requireAdmin(req)
+      const {pages} = await readBody(req)
+      const ids = new Set(readQuiz().quiz.questions.filter(q => q.type !== 'explanation').map(q => String(q.id)))
+      if (!Array.isArray(pages) || pages.length > 100 || pages.some(p => !p || !validId(p.id) || !p.id.startsWith('page-') || !ids.has(p.anchor) || !['before','after'].includes(p.position) || typeof p.statement !== 'string' || !p.statement.trim() || p.statement.length > 8000) || new Set(pages.map(p => p.id)).size !== pages.length) throw error(400,'Pages invalides')
+      const clean = pages.map(({id,anchor,position,statement}) => ({id,anchor,position,statement}))
+      await pool.query("INSERT INTO homework_settings(key,value) VALUES ('pages',$1::jsonb) ON CONFLICT(key) DO UPDATE SET value=EXCLUDED.value",[JSON.stringify(clean)])
+      teacherPages = clean
+      return json(res,200,{ok:true})
+    }
+    if (pathname === '/api/quiz/session' && method === 'POST') {
+      const ip = getIp(req), body = await readBody(req)
+      if (!validId(body.visitorId)) throw error(400,'Invalid visitor')
       rateLimit(writeBudgets, `writes:${ip}`, 240, 15 * 60_000)
-      const body = await readBody(req)
-      const {quiz, quizKey} = checkedIdentity(body)
-      if (pathname === '/api/attempt/start') {
-        const attempt = await persistAttempt(body, ip, quiz, quizKey)
-        return json(res, 200, {ok:true, attemptId:attempt.attemptId})
-      }
-      const questionId = String(body.questionId || '')
-      const order = quiz.questions.findIndex(q => String(q.id) === questionId)
-      const answer = body.answer
-      if (order === -1 || typeof answer !== 'string' || !answer.trim() || answer.length > 120) {
-        throw error(400, 'Invalid answer')
-      }
-      const correct = isAnswerCorrect(answer, quiz.questions[order])
-      const attempt = await persistAttempt(body, ip, quiz, quizKey, {
-        questionId, order: order + 1, correct,
-        submittedAnswer: answer,
-        expectedAnswer: quiz.questions[order].answer,
-        statement: quiz.questions[order].statement,
-      })
-      return json(res, 200, {ok:true,
-        correct:attempt.answers[questionId]?.correct ?? null,
-        complete:Boolean(attempt.completedAt)})
+      const {quiz,quizKey} = readQuiz()
+      const client = await pool.connect()
+      try {
+        await client.query('BEGIN')
+        await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[quizKey])
+        const found = await client.query(`SELECT payload FROM homework_attempts WHERE quiz_key=$1 AND started_at >= NOW() - ($4::integer * INTERVAL '1 day') AND (visitor_id=$2 OR payload->>'lastIp'=$3 OR payload->>'firstIp'=$3) ORDER BY (visitor_id=$2) DESC, started_at DESC LIMIT 1 FOR UPDATE`,[quizKey,body.visitorId,ip,RETENTION_DAYS])
+        let attempt = found.rows[0]?.payload
+        if (!attempt) {
+          attempt = makeAttempt({...body,attemptId:crypto.randomUUID()},ip,quiz,quizKey)
+          await client.query('INSERT INTO homework_attempts(attempt_id,visitor_id,quiz_key,payload) VALUES ($1,$2,$3,$4::jsonb)',[attempt.attemptId,attempt.visitorId,quizKey,JSON.stringify(attempt)])
+        } else {
+          attempt.pages ||= quiz.questions.filter(q => q.type !== 'explanation')
+          attempt.visited ||= {}
+          attempt.lastIp=ip; attempt.lastSeenAt=new Date().toISOString()
+          await client.query('UPDATE homework_attempts SET payload=$2::jsonb WHERE attempt_id=$1',[attempt.attemptId,JSON.stringify(attempt)])
+        }
+        await client.query('COMMIT')
+        return json(res,200,{quiz:{...quiz,questions:attempt.pages},attemptId:attempt.attemptId,quizKey,answers:attempt.answers,visited:attempt.visited})
+      } catch(e) { await client.query('ROLLBACK'); throw e } finally {client.release()}
+    }
+    if (pathname === '/api/quiz/activity' && method === 'POST') {
+      const ip=getIp(req), body=await readBody(req)
+      if (!body || !validId(body.attemptId) || !validId(body.visitorId) || !validId(body.eventId) ||
+          !['tab','window','away','question'].includes(body.kind) || !Number.isInteger(body.durationMs) ||
+          body.durationMs<0 || body.durationMs>86400000 ||
+          (['tab','window'].includes(body.kind) && body.durationMs!==0)) throw error(400,'Invalid activity')
+      const {quiz,quizKey}=readQuiz()
+      const result=await pool.query('SELECT payload FROM homework_attempts WHERE attempt_id=$1 AND quiz_key=$2',[body.attemptId,quizKey])
+      const a=result.rows[0]?.payload
+      if (!a || (a.visitorId!==body.visitorId && a.lastIp!==ip && a.firstIp!==ip)) throw error(403,'Attempt mismatch')
+      rateLimit(activityBudgets, `activity:${body.attemptId}`, 300, 15*60_000)
+      if (body.kind==='question' && !(a.pages || quiz.questions).some(q=>q.type!=='explanation' && String(q.id)===body.questionId)) throw error(400,'Invalid question')
+      await pool.query(`INSERT INTO homework_activity(event_id,attempt_id,kind,question_id,duration_ms)
+        VALUES ($1,$2,$3,$4,$5) ON CONFLICT(event_id) DO NOTHING`,
+        [body.eventId,body.attemptId,body.kind,body.kind==='question'?body.questionId:null,body.durationMs])
+      return json(res,200,{ok:true})
+    }
+    if (pathname === '/api/quiz/advance' && method === 'POST') {
+      const ip=getIp(req), body=await readBody(req)
+      rateLimit(writeBudgets, `writes:${ip}`, 240, 15 * 60_000)
+      if (!validId(body.visitorId) || !validId(body.attemptId)) throw error(400,'Invalid identity')
+      const {quiz,quizKey}=readQuiz()
+      const result=await pool.query('SELECT payload FROM homework_attempts WHERE attempt_id=$1 AND quiz_key=$2',[body.attemptId,quizKey])
+      const a=result.rows[0]?.payload
+      if (!a || (a.visitorId !== body.visitorId && a.lastIp !== ip && a.firstIp !== ip)) throw error(403,'Attempt mismatch')
+      const pages=a.pages || quiz.questions
+      const q=pages.find(q=>String(q.id)===body.questionId)
+      if (!q || (q.type !== 'explanation' && (typeof body.answer !== 'string' || !body.answer.trim() || body.answer.length>120))) throw error(400,'Invalid answer')
+      const attempt=await persistAttempt({...body,visitorId:a.visitorId},ip,{...quiz,questions:pages},quizKey,{questionId:String(q.id),order:pages.filter(x=>x.type!=='explanation').indexOf(q)+1,correct:q.type==='explanation'?false:isAnswerCorrect(body.answer,q),submittedAnswer:body.answer,expectedAnswer:q.answer,statement:q.statement})
+      return json(res,200,{answers:attempt.answers,visited:attempt.visited})
     }
     throw error(404, 'API endpoint not found')
   }

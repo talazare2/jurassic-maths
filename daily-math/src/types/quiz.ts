@@ -1,4 +1,5 @@
 export type Question = {
+  type?: 'explanation'
   id: string
   category: string
   difficulty: number

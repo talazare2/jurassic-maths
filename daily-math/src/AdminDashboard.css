@@ -43,3 +43,5 @@
 .admin-answer p {white-space:normal;overflow-wrap:anywhere;line-height:1.5;}
 .admin-answer-statement {color:#53604d;font-size:12px;}
 .admin-answer small {color:#687765;}
+.page-editor fieldset { margin: 12px 0; padding: 12px; border: 1px solid #8885; border-radius: 8px; min-width:0; }
+.page-editor select, .page-editor textarea { display:block; width:100%; margin:8px 0; padding:8px; font:inherit; box-sizing:border-box; }

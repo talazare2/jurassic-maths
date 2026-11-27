@@ -3,43 +3,51 @@ import type { FormEvent } from 'react'
 
 import MathText from './components/MathText'
 import AdminDashboard from './AdminDashboard'
-import { newAttemptId, recordAnswer, setUpTrackingRetries, startAttempt } from './lib/quizTracking'
-import quizData from './data/quizzes.json'
+import { useExamTracking } from './lib/examTracking'
+import { getBrowserId } from './lib/quizTracking'
+import type { DailyQuiz } from './types/quiz'
 import { isAnswerCorrect } from './lib/checkAnswer.mjs'
-import type { QuizDatabase } from './types/quiz'
+import quizData from './data/quizzes.json'
 
 import './App.css'
 
-// On garde le même quiz JSON. La sélection automatique par date viendra ensuite.
-const database: QuizDatabase = quizData
-const quiz = database.quizzes[0]
-const quizId: unknown = quiz && 'id' in quiz ? quiz.id : undefined
-const QUIZ_KEY = typeof quizId === 'string' && quizId.trim()
-  ? quizId : quiz?.title || 'jurassic-maths'
+type SavedAnswer = {correct:boolean; submittedAnswer?:string; skipped?:boolean}
+type Session = {quiz:DailyQuiz; attemptId:string; answers:Record<string,SavedAnswer>; visited:Record<string,boolean>}
+async function post(path:string, body:object) {
+  const res = await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  if (!res.ok) throw new Error('Connexion indisponible')
+  return res.json()
+}
+function frontier(s:Session) {
+  const i=s.quiz.questions.findIndex(q=>q.type==='explanation' ? !s.visited[q.id] : !s.answers[q.id])
+  return i<0?s.quiz.questions.length:i
+}
 
 // Si le navigateur ne peut pas lire la vidéo, on affiche le GIF original entier.
 const DINO_GIF_DURATION_MS = 16 * 700
 
-function QuizApp() {
+function QuizApp({ testMode = false }: { testMode?: boolean }) {
   const [questionIndex, setQuestionIndex] = useState(0)
   const [inputAnswer, setInputAnswer] = useState('')
-  const [submitted, setSubmitted] = useState(false)
-  const [isCorrect, setIsCorrect] = useState(false)
-  const [validationError, setValidationError] = useState('')
-  const [score, setScore] = useState(0)
+  const [session,setSession] = useState<Session|null>(() => testMode ? {quiz: quizData.quizzes[0] as DailyQuiz, attemptId:'test', answers:{}, visited:{}} : null)
+  const [validationError,setValidationError] = useState('')
+  const [busy,setBusy] = useState(false)
+  const [loadError,setLoadError] = useState(false)
+  const [reload,setReload] = useState(0)
   const [showDinosaur, setShowDinosaur] = useState(false)
   const [dinoEpisode, setDinoEpisode] = useState(0)
   const [useGifFallback, setUseGifFallback] = useState(false)
-  // Generated automatically; the student never enters a name, code, or password.
-  const [attemptId, setAttemptId] = useState(() => newAttemptId())
-  const [trackingWarning, setTrackingWarning] = useState(false)
-
-  useEffect(() => setUpTrackingRetries(), [])
   useEffect(() => {
-    let active = true
-    void startAttempt(QUIZ_KEY, attemptId).then(sent => { if (active) setTrackingWarning(!sent) })
-    return () => { active = false }
-  }, [attemptId])
+    if (testMode) return
+    let active=true
+    void post('/api/quiz/session',{visitorId:getBrowserId()}).then((data:Session)=>{
+      if(active){setSession(data);setQuestionIndex(frontier(data));setLoadError(false)}
+    }).catch(()=>{if(active)setLoadError(true)})
+    return ()=>{active=false}
+  },[reload,testMode])
+  useEffect(()=>{
+    if(!showDinosaur && !busy) document.querySelector<HTMLElement>('#student-answer, #next-page')?.focus()
+  },[questionIndex,session,showDinosaur,busy])
 
   useEffect(() => {
     if (!showDinosaur || !useGifFallback) return
@@ -47,64 +55,52 @@ function QuizApp() {
     return () => window.clearTimeout(timer)
   }, [showDinosaur, useGifFallback, dinoEpisode])
 
-  if (!quiz || quiz.questions.length === 0) {
-    return <main className="empty-screen">Aucune question disponible. Vérifie ton fichier JSON.</main>
+  const trackingQuestion = session?.quiz.questions[questionIndex]
+  const trackingActive = !testMode && session && frontier(session) < session.quiz.questions.length
+  useExamTracking(trackingActive ? session.attemptId : undefined,
+    trackingActive && !busy && trackingQuestion && trackingQuestion.type !== 'explanation' && !session.answers[trackingQuestion.id] ? trackingQuestion.id : undefined)
+
+  if (!session) return <main className="empty-screen">{loadError ? <><p>Connexion indisponible.</p><button onClick={()=>{setLoadError(false);setReload(n=>n+1)}}>Réessayer</button></> : 'Chargement du défi…'}</main>
+  const quiz=session.quiz
+  const totalQuestions=quiz.questions.filter(q=>q.type!=='explanation').length
+  const finished=questionIndex>=quiz.questions.length
+  const question=quiz.questions[questionIndex]
+  const saved=question && session.answers[question.id]
+  const submitted=Boolean(saved)
+  const isCorrect=Boolean(saved?.correct)
+  const score=Object.values(session.answers).filter(a=>a.correct).length
+  const currentNumber=quiz.questions.slice(0,questionIndex+1).filter(q=>q.type!=='explanation').length
+  const progress=frontier(session)/quiz.questions.length*100
+  const limit=frontier(session)
+  function go(index:number){setQuestionIndex(index);setInputAnswer('');setValidationError('');setShowDinosaur(false)}
+  async function advance(answer?:string){
+    if(!question || !session || busy)return
+    setBusy(true);setValidationError('')
+    try{
+      const data = testMode ? {
+        answers: question.type === 'explanation' ? session.answers : {...session.answers, [question.id]: {correct:isAnswerCorrect(answer ?? '',question), submittedAnswer:answer}},
+        visited: question.type === 'explanation' ? {...session.visited,[question.id]:true} : session.visited
+      } : await post('/api/quiz/advance',{visitorId:getBrowserId(),attemptId:session.attemptId,questionId:question.id,answer})
+      const updated={...session,...data};setSession(updated)
+      if(question.type==='explanation')go(Math.min(questionIndex+1,frontier(updated)))
+      else if(data.answers[question.id] && !data.answers[question.id].correct && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){setUseGifFallback(false);setDinoEpisode(n=>n+1);setShowDinosaur(true)}
+    }catch{setValidationError('Connexion indisponible. Réessaie pour enregistrer ta progression.')}
+    finally{setBusy(false)}
   }
-
-  const totalQuestions = quiz.questions.length
-  const finished = questionIndex >= totalQuestions
-  const question = finished ? undefined : quiz.questions[questionIndex]
-  const currentNumber = Math.min(questionIndex + 1, totalQuestions)
-  const progress = (questionIndex / totalQuestions) * 100
-
-  function resetQuiz() {
-    setQuestionIndex(0)
-    setInputAnswer('')
-    setSubmitted(false)
-    setIsCorrect(false)
-    setValidationError('')
-    setScore(0)
-    setShowDinosaur(false)
-    setTrackingWarning(false)
-    setAttemptId(newAttemptId())
+  function handleSubmit(event:FormEvent<HTMLFormElement>){event.preventDefault();if(submitted||busy)return;const actual=inputAnswer.trim();if(!actual||actual.length>120){setValidationError('Entre une réponse de 1 à 120 caractères.');return}void advance(actual)}
+  function restartTest(){
+    if (!testMode || !session) return
+    if (!finished && !window.confirm('Recommencer le test depuis le début ?')) return
+    setSession({...session,answers:{},visited:{}});go(0);setBusy(false);setUseGifFallback(false)
   }
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (submitted || !question) return
-
-    const actual = inputAnswer.trim()
-    if (!actual || actual.length > 120) {
-      setValidationError('Entre une réponse de 1 à 120 caractères.')
-      return
-    }
-
-    const correct = isAnswerCorrect(actual, question)
-    setSubmitted(true)
-    setIsCorrect(correct)
-    setValidationError('')
-
-    // The server grades and records each answer, using the request IP for the teacher.
-    void recordAnswer(QUIZ_KEY, attemptId, String(question.id), actual)
-      .then(sent => setTrackingWarning(!sent))
-
-    if (correct) {
-      setScore(previous => previous + 1)
-    } else if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setUseGifFallback(false)
-      setDinoEpisode(previous => previous + 1)
-      setShowDinosaur(true)
-    }
+  function skipQuestion(){
+    if (!testMode || !session || !question || busy || showDinosaur) return
+    const updated = question.type === 'explanation'
+      ? {...session, visited:{...session.visited,[question.id]:true}}
+      : {...session, answers: saved ? session.answers : {...session.answers,[question.id]:{correct:false,skipped:true}}}
+    setSession(updated);go(Math.min(questionIndex+1,frontier(updated)))
   }
-
-  function nextQuestion() {
-    setQuestionIndex(previous => previous + 1)
-    setInputAnswer('')
-    setSubmitted(false)
-    setIsCorrect(false)
-    setValidationError('')
-    setShowDinosaur(false)
-  }
+  function nextQuestion(){go(Math.min(questionIndex+1,limit))}
 
   return (
     <div className="site-shell">
@@ -115,21 +111,18 @@ function QuizApp() {
       </header>
 
       <main className="focus-card" aria-label="Défi de mathématiques">
+        {testMode ? <div className="test-toolbar"><div><strong>MODE TEST · Entraînement libre</strong><small>Essais illimités · Aucun résultat ni suivi envoyé au professeur.</small></div><div className="test-actions"><button type="button" onClick={restartTest}>↻ Recommencer</button><a href="/">Mode élève →</a></div></div> : <p className="tracking-notice">Pendant le défi, les changements d’onglet et les pertes de focus ainsi que les durées sont enregistrés pour le professeur. La copie des énoncés est désactivée. Le collage des réponses reste autorisé.</p>}
         <div className="card-head">
           <span className="head-topic">{finished ? 'Défi terminé' : question?.category}</span>
-          <span className="question-number">{finished ? `${totalQuestions} / ${totalQuestions}` : `Question ${currentNumber} / ${totalQuestions}`}</span>
+          <span className="question-number">{finished ? `${totalQuestions} / ${totalQuestions}` : question?.type==='explanation' ? 'Explication' : `Question ${currentNumber} / ${totalQuestions}`}</span>
         </div>
 
         <div className="progress-track" role="progressbar"
           aria-label="Progression du défi"
-          aria-valuemin={0} aria-valuemax={totalQuestions}
-          aria-valuenow={finished ? totalQuestions : questionIndex}>
+          aria-valuemin={0} aria-valuemax={quiz.questions.length}
+          aria-valuenow={limit}>
           <div className="progress-fill" style={{ width: `${finished ? 100 : progress}%` }} />
         </div>
-
-        {trackingWarning && <p className="tracking-warning" role="status">
-          La connexion au suivi est momentanément indisponible. Les résultats seront renvoyés automatiquement.
-        </p>}
 
         {finished ? (
           <section className="workspace results-panel" aria-live="polite">
@@ -137,20 +130,33 @@ function QuizApp() {
             <h1>{score === totalQuestions ? 'Survie parfaite !' : 'Tu as survécu au Crétacé !'}</h1>
             <div className="big-score" aria-label={`Score : ${score} sur ${totalQuestions}`}>{score}<span> / {totalQuestions}</span></div>
             <p>Bravo, tu as terminé les exercices.</p>
-            <button type="button" className="primary-button" onClick={resetQuiz}>Recommencer <span aria-hidden="true">→</span></button>
+            {testMode && <p>Questions passées : {Object.values(session.answers).filter(a=>a.skipped).length}</p>}
+            {testMode && <button className="primary-button" onClick={restartTest}>↻ Refaire le quiz</button>}
+            
           </section>
         ) : question && (
-          <section className="workspace" key={question.id}>
-            <div className="question-area">
-              <p className="section-kicker">À toi de jouer</p>
-              <div className="math-display"><MathText>{question.statement}</MathText></div>
+          <section className={`workspace${question.type==='explanation' ? ' workspace-lesson' : ''}`} key={question.id}>
+            <div className="question-area protected-question" onCopy={event => event.preventDefault()} onCut={event => event.preventDefault()}>
+              <p className="section-kicker">{question.type==='explanation' ? 'À lire' : 'À toi de jouer'}</p>
+              <div className={question.type==='explanation' && question.figure ? 'lesson-with-figure' : undefined}>
+                <div className={`math-display${question.type==='explanation' ? ' lesson-text' : ''}`}><MathText>{question.statement}</MathText></div>
+                {question.type==='explanation' && question.figure && <figure className="lesson-figure">
+                  <img src={question.figure.src} alt={question.figure.alt} />
+                  {question.figure.caption && <figcaption>{question.figure.caption}</figcaption>}
+                </figure>}
+              </div>
             </div>
 
-            {!submitted ? (
+            {question.type==='explanation' ? <div>
+              {validationError && <p role="alert">{validationError}</p>}
+              <button id="next-page" className="primary-button" disabled={busy} onClick={()=>session.visited[question.id]?nextQuestion():void advance()}>Continuer →</button>
+            </div> : !submitted ? (
               <form className="answer-form" onSubmit={handleSubmit}>
                 <label htmlFor="student-answer">Ta réponse</label>
                 <input
                   id="student-answer"
+                  autoFocus
+                  disabled={busy}
                   type="text"
                   inputMode="text"
                   autoComplete="off"
@@ -166,11 +172,12 @@ function QuizApp() {
                 />
                 <p className="input-help" id="answer-help">Nombre, mot, expression ou lettre du QCM · Entrée pour vérifier</p>
                 {validationError && <p className="error-message" id="answer-error" role="alert">{validationError}</p>}
-                <button className="primary-button" type="submit">Vérifier <span aria-hidden="true">→</span></button>
+                <button className="primary-button" type="submit" disabled={busy}>Vérifier <span aria-hidden="true">→</span></button>
               </form>
             ) : !showDinosaur && (
-              <div className={`feedback-panel ${isCorrect ? 'feedback-win' : 'feedback-lose'}`} role="status">
-                <h2>{isCorrect ? 'Bien joué !' : 'Croc ! Pas cette fois.'}</h2>
+              <div className={`feedback-panel ${isCorrect ? 'feedback-win' : saved?.skipped ? 'feedback-skipped' : 'feedback-lose'}`} role="status">
+                <h2>{isCorrect ? 'Bien joué !' : saved?.skipped ? 'Question passée' : 'Croc ! Pas cette fois.'}</h2>
+                <p>Ta réponse : <strong>{saved?.submittedAnswer ?? '—'}</strong> {testMode ? '(test)' : '(enregistrée)'}</p>
                 <p className="expected-answer">Réponse attendue : <strong>{question.answer}</strong></p>
                 <div className="explanation"><MathText>{question.explanation}</MathText></div>
                 {isCorrect && (
@@ -180,14 +187,16 @@ function QuizApp() {
                     alt="Tricératops immobile : ses lunettes pixelisées descendent, puis AURA +100 apparaît"
                   />
                 )}
-                <button className="primary-button" type="button" onClick={nextQuestion}>
-                  {currentNumber === totalQuestions ? 'Voir mon score' : 'Question suivante'} <span aria-hidden="true">→</span>
+                <button id="next-page" className="primary-button" type="button" onClick={nextQuestion}>
+                  {questionIndex === quiz.questions.length-1 ? 'Voir mon score' : 'Question suivante'} <span aria-hidden="true">→</span>
                 </button>
               </div>
             )}
           </section>
         )}
 
+        {testMode && !finished && !showDinosaur && !busy && <div className="test-skip-row"><button type="button" className="test-skip" onClick={skipQuestion}>Passer (Skip) →</button></div>}
+        {!showDinosaur && !busy && questionIndex>0 && <div className="review-navigation"><button type="button" onClick={()=>go(questionIndex-1)}>← Précédent</button>{questionIndex<limit && <button type="button" onClick={()=>go(limit)}>Reprendre le défi →</button>}</div>}
         {/* Mauvaise réponse : on conserve l'animation T. rex existante. */}
         {showDinosaur && (
           <div className="dino-overlay" role="status" aria-label="Le T. rex apparaît et mord après une mauvaise réponse.">
@@ -227,7 +236,7 @@ function QuizApp() {
 
 function App() {
   if (window.location.pathname.replace(/\/$/, '') === '/admin') return <AdminDashboard />
-  return <QuizApp />
+  return <QuizApp testMode={window.location.pathname.replace(/\/$/, '') === '/test'} />
 }
 
 export default App

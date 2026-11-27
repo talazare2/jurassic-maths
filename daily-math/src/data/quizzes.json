@@ -1,177 +1,322 @@
 {
   "quizzes": [
     {
-      "id": 2,
-      "date": "2026-11-21",
-      "title": "Aires, Pythagore, puissances et calcul littéral",
+      "id": 3,
+      "date": "2026-11-27",
+      "title": "4e — Calcul littéral, égalités, aires et Pythagore",
       "questions": [
         {
+          "id": "introduction",
+          "type": "explanation",
+          "category": "Consignes du devoir",
+          "difficulty": 0,
+          "statement": "# Comment réaliser ce devoir ?\n\nL'objectif de ce devoir n'est pas simplement de trouver les bonnes réponses, mais de comprendre, de mémoriser et de savoir appliquer les méthodes mathématiques.\n\n### 1. Étudie la partie théorique\n\n- Lis attentivement les explications, les règles et les exemples.\n\n- Observe les figures et les différentes étapes des raisonnements.\n\n- Note dans ton carnet les règles, les formules et les méthodes que tu devras utiliser.\n\n- Assure-toi de bien comprendre les exemples avant de passer aux exercices.\n\n### 2. Résous chaque exercice dans ton carnet\n\nPour chaque question :\n\n- Lis attentivement l'énoncé.\n\n- Identifie les données connues et ce que tu dois trouver.\n\n- Choisis les règles et les méthodes adaptées.\n\n- Effectue tous les calculs sur papier, en détaillant les étapes de ton raisonnement.\n\n- Si une méthode de rédaction est indiquée dans la partie théorique, respecte précisément cette présentation dans ton carnet.\n\n- Vérifie ton résultat avant de le saisir sur le site.\n\n**Important :** le site sert à vérifier tes résultats. Ton carnet doit contenir la résolution complète des exercices, et pas seulement les réponses finales.\n\n### 3. Saisis ta réponse sur le site\n\nUne fois l'exercice résolu sur papier, saisis ton résultat et valide ta réponse.\n\nNe réponds pas au hasard et ne cherche pas à deviner la bonne réponse. Prends le temps de réfléchir et de justifier tes calculs.\n\n### 4. Analyse la correction\n\nAprès avoir validé ta réponse, lis attentivement l'explication proposée, même si ta réponse est correcte.\n\nSi tu as commis une erreur :\n\n- Compare ton raisonnement avec la correction.\n\n- Identifie précisément l'étape où tu t'es trompé.\n\n- Essaie de comprendre pourquoi tu as fait cette erreur.\n\n- Corrige ta résolution dans ton carnet.\n\n- Relis la règle correspondante si nécessaire.\n\nNe te contente pas de recopier la bonne réponse : cherche à comprendre comment l'obtenir.\n\n### 5. À la fin du devoir\n\nVérifie que ton carnet contient les règles importantes, les formules, les résolutions détaillées et les corrections de tes erreurs.\n\n**Le véritable objectif est d'être capable de résoudre seul un exercice similaire lors du prochain contrôle.**\n\nPrends ton temps, soigne ta rédaction et avance à ton rythme. Chaque erreur est une occasion de progresser.\n\nBonne chance!",
+          "answer": "",
+          "explanation": ""
+        },
+        {
+          "id": "methode-1",
+          "type": "explanation",
+          "category": "Réduire une expression",
+          "difficulty": 0,
+          "statement": "## Réduire une expression\n\nDans une expression littérale, les lettres représentent des nombres. La partie littérale d'un terme peut être une lettre ou une combinaison de lettres : $x$, $a$, $y^2$, $ab$…\n\n**Attention à la notation :**\n\n- En géométrie, $AB$ désigne la longueur du segment $[AB]$ et $AB=BA$.\n\n- En calcul littéral, $ab=a\\times b$.\n\n### Comment réduire une expression ?\n\n**1. Identifie les termes et leurs familles.**\n\nRepère chaque terme avec son signe. Dans ton carnet, souligne de la même couleur les termes ayant la même partie littérale.\n\nPar exemple, dans l'expression :\n\n$$\\underbrace{x+2x}_{\\text{famille de }x}+\\underbrace{a}_{\\text{famille de }a}+\\underbrace{5}_{\\text{nombre}}+\\underbrace{x^2}_{\\text{famille de }x^2}$$\n\nOn distingue quatre familles : les termes en $x$, les termes en $a$, les nombres et les termes en $x^2$.\n\nOn ne peut additionner ou soustraire que les termes d'une même famille.\n\n**2. Réduis chaque famille.**\n\nAdditionne ou soustrais les coefficients des termes d'une même famille, sans modifier leur partie littérale.\n\n**Exemple :**\n\n$$3x^2+5x-2+4x-x^2+7$$\n\n$$=(3x^2-x^2)+(5x+4x)+(-2+7)$$\n\n$$=\\boxed{2x^2+9x+5}$$\n\n**Exemple avec des longueurs :**\n\n$$2AB+3BC+AB-BC=3AB+2BC$$\n\n### Attention aux erreurs fréquentes !\n\n- $5x+3$ ne peut pas être réduit.\n\n- $x+x=2x$\n\n- $x\\times x=x^2$\n\n- Pour multiplier des termes, on multiplie les coefficients entre eux et les parties littérales entre elles : $2x\\times3x=6x^2$.",
+          "answer": "",
+          "explanation": "",
+          "figure": {
+            "src": "/figures/methode-1.svg",
+            "alt": "Les termes x et 2x sont bleus, a violet, 5 orange et x² vert.",
+            "caption": "Une couleur par famille de termes."
+          }
+        },
+        {
           "id": "q1",
-          "category": "Aires — formule",
+          "category": "Réduire une expression",
           "difficulty": 1,
-          "statement": "Un rectangle a pour longueur $a$ et pour largeur $b$.\n Sans regarder ta fiche de cours, écris la formule \n qui permet de calculer son aire.",
-          "answer": "a*b",
+          "statement": "Réduis : $3x+5x$.",
+          "answer": "8x",
+          "explanation": "$3x+5x=(3+5)x=8x$.",
           "acceptedAnswers": [
-            "a*b",
-            "ab",
-            "b*a",
-            "ba"
-          ],
-          "explanation": "L'aire du rectangle est le produit de sa longueur par sa largeur : $A=a\\times b$."
-        },
-        {
-          "id": "q2",
-          "category": "Aires — rectangle",
-          "difficulty": 1,
-          "statement": "Un rectangle mesure 3 cm de largeur et 5 cm de longueur.\nQuelle est son aire en cm² ? ",
-          "answer": "15", 
-          "acceptedAnswers": [
-            "15 cm",
-            "15 cm2",
-            "15 cm^2",
-            "15cm",
-            "15cm2",
-            "15cm^2"
-          ],         
-          "explanation": "Aire = $3\\times5=15$ cm²."
-        },
-        {
-          "id": "q3",
-          "category": "Aires — problème",
-          "difficulty": 2,
-          "statement": "Un terrain de football a une aire de **6 400 m²**. \n On construit une tribune rectangulaire le long du terrain.\nElle mesure 100 m de longueur et 5 m de largeur.\nQuelle est l'aire totale du terrain et de la tribune, en m² ?",
-          "answer": "6900",          
-          "acceptedAnswers": [
-            "6900 m",
-            "6900 m2",
-            "6900 m^2",
-            "6900m",
-            "6900m2",
-            "6900m^2"
-          ],       
-          "explanation": "La tribune a une aire de $100\\times5=500$ m². L'aire totale est $6400+500=6900$ m²."
+            "8*x"
+          ]
         },
         {
           "id": "q4",
-          "category": "Pythagore — vocabulaire",
+          "category": "Réduire une expression",
           "difficulty": 2,
-          "statement": "Dans un triangle KLM rectangle en K, \non connaît les longueurs des deux côtés de l'angle droit : KL et KM.\nComment peut-on calculer la longueur du côté LM ?\n\n**Choisis la bonne réponse :**\n\n**A.** $LM = KL + KM$\n**B.** $LM = \\sqrt{KL^2 + KM^2}$\n**C.** $LM = \\sqrt{KL + KM}$\n**D.** $LM = \\sqrt{KL^2 - KM^2}$",
-          "answer": "B",
+          "statement": "Réduis : $5AB+2BC-3AB+BC$.",
+          "answer": "2AB+3BC",
+          "explanation": "$(5AB-3AB)+(2BC+BC)=2AB+3BC$.",
           "acceptedAnswers": [
-            "b"
-          ],
-          "explanation": "D'après le théorème de Pythagore, dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés. \n Dans le triangle KLM rectangle en K, l'hypoténuse est LM. On a donc $LM^2 = KL^2 + KM^2$. \n Pour trouver la longueur LM, on prend la racine carrée : $LM = \\sqrt{KL^2 + KM^2}$."
+            "2*AB+3*BC",
+            "2*AB+3*CB",
+            "2*BA+3*BC",
+            "2*BA+3*CB",
+            "2AB+3CB",
+            "2BA+3BC",
+            "2BA+3CB",
+            "3*BC+2*AB",
+            "3*BC+2*BA",
+            "3*CB+2*AB",
+            "3*CB+2*BA",
+            "3BC+2AB",
+            "3BC+2BA",
+            "3CB+2AB",
+            "3CB+2BA"
+          ]
         },
         {
           "id": "q5",
-          "category": "Pythagore — calcul de longueur",
-          "difficulty": 3,
-          "statement": "Un triangle ABC est rectangle en A. \nCoté BC mesure 5,6 m et l'un des côtés de l'angle droit mesure 3,5 m.\nQuelle est la longueur de l'autre côté **en mètres, \n arrondie au centimètre près** ?",
-          "answer": "4,37",
+          "category": "Réduire une expression",
+          "difficulty": 2,
+          "statement": "Réduis : $6x^2+3x-2x^2$.",
+          "answer": "4x^2+3x",
+          "explanation": "$6x^2-2x^2=4x^2$, donc $4x^2+3x$.",
           "acceptedAnswers": [
-            "4.37 m",
-            "4,37 m",
-            "4.37m",
-            "4,37m"
-          ],
-          "explanation": "Avec le théorème de Pythagore, la longueur cherchée vaut $\\sqrt{5{,}6^2-3{,}5^2}=\\sqrt{19{,}11}\\approx4{,}37$ m."
+            "4x²+3x",
+            "3x+4x²",
+            "3x+4x^2",
+            "4*x^2+3*x",
+            "3*x+4*x^2",
+            "4*x²+3*x",
+            "3*x+4*x²"
+          ]
         },
         {
-          "id": "q6",
-          "category": "Aires — triangle",
-          "difficulty": 2,
-          "statement": "ABCD est un rectangle dont l'aire est de 16 cm².\nQuelle est l'aire du triangle ABC, en cm² ? ",
-          "answer": "8",
-          "explanation": "La diagonale AC partage le rectangle ABCD en deux triangles de même aire : $16\\div2=8$ cm²."
-        },
-        {
-          "id": "q7",
-          "category": "Pythagore — réciproque",
-          "difficulty": 2,
-          "statement": "Un triangle possède trois côtés de longueurs 3 cm, 5 cm et 6 cm.\nCe triangle est-il rectangle ? (oui ou non)",
-          "answer": "non",
-          "acceptedAnswers": [
-            "non"
-          ],
-          "explanation": "On compare $3^2+5^2=34$ à $6^2=36$. Comme $34\\ne36$, le triangle n'est pas rectangle."
-        },
-        {
-          "id": "q8",
-          "category": "Puissances",
-          "difficulty": 2,
-          "statement": "Sans calculatrice, calcule :\n$$2^4+3^3$$",
-          "answer": "43",
-          "explanation": "$2^4=16$ et $3^3=27$, donc $16+27=43$."
+          "id": "methode-9",
+          "type": "explanation",
+          "category": "Ouvrir des parenthèses",
+          "difficulty": 0,
+          "statement": "## Développer une expression\n\nPour développer une expression, il faut souvent supprimer les parenthèses. Observe ce qui précède chaque parenthèse et applique la règle correspondante.\n\n### 1. Supprime les parenthèses\n\n**Les trois règles à connaître :**\n\n- **Signe $+$ :** conserve le signe de chaque terme.\n\n$$+(x-3)=x-3$$\n\n- **Signe $-$ :** change le signe de chaque terme.\n\n$$-(x-3)=-x+3$$\n\n- **Facteur :** multiplie chaque terme entre parenthèses par ce facteur, en respectant la règle des signes.\n\n$$3(2x-5)=6x-15$$\n\n$$-2(x+3)=-2x-6$$\n\n**Exemple avec des longueurs :**\n\n$$2(AB+BC)=2AB+2BC$$\n\n### 2. Réduis l'expression\n\nIdentifie les termes avec leurs signes, regroupe-les par familles et réduis chaque famille.\n\n**Attention aux erreurs fréquentes !**\n\n- N'oublie aucun terme lorsque tu distribues.\n\n- Si un signe $-$ précède les parenthèses, change tous les signes à l'intérieur.\n\n- Respecte la règle des signes lors des multiplications.",
+          "answer": "",
+          "explanation": "",
+          "figure": {
+            "src": "/figures/methode-9.svg",
+            "alt": "Le signe plus conserve les signes, le signe moins les inverse, et 3 multiplie 2x et −5.",
+            "caption": "Observe le signe ou le facteur devant les parenthèses."
+          }
         },
         {
           "id": "q9",
-          "category": "Calcul littéral — simplification",
-          "difficulty": 3,
-          "statement": "Simplifie au maximum l'expression :\n$$2(x+3)-(x+6)$$",
-          "answer": "x",
-          "acceptedAnswers": [
-            "x"
-          ],
-          "explanation": "$2(x+3)-(x+6)=2x+6-x-6=x$."
-        },
-        {
-          "id": "q10",
-          "category": "Calcul littéral — QCM",
-          "difficulty": 4,
-          "statement": "Développe et réduis l'expression suivante :\n$$a(a+b)+2(a-b)-(a^2-3b)+a$$\n\n**Choisis la bonne réponse :**\n**A.** $2a^2+ab+3a+b$\n**B.** $ab+3a-5b$\n**C.** $ab+3a+b$\n**D.** $2a+2b+3a$\n\n*Entre la lettre de ton choix.*",
-          "answer": "C",
-          "acceptedAnswers": [
-            "C",
-            "c"
-          ],
-          "explanation": "$a^2+ab+2a-2b-a^2+3b+a=ab+3a+b$. Bonne réponse : **C**."
-        }
-      ]
-    },
-    {
-      "id": 1,
-      "date": "2026-11-15",
-      "title": "Les arrondis : nombres et fractions décimales",
-      "questions": [
-        {
-          "id": "q4",
-          "category": "Fractions décimales",
-          "difficulty": 2,
-          "statement": "Écris la fraction décimale suivante sous forme décimale :$\\frac{347}{100}$ Puis arrondis-la au dixième le plus proche.",
-          "explanation": "$\\frac{347}{100}=3{,}47$. Le chiffre des centièmes est $7$, donc $3{,}47$ s'arrondit à $3{,}5$ au dixième.",
-          "answer": "3,5"
-        },
-        {
-          "id": "q3",
-          "category": "Arrondir au centième",
-          "difficulty": 2,
-          "statement": "Arrondis $7{,}285$ au centième le plus proche.",
-          "explanation": "Pour arrondir au centième, on regarde le chiffre des millièmes. C'est $5$ : le chiffre des centièmes passe de $8$ à $9$. On obtient $7{,}29$.",
-          "answer": "7,29"
-        },
-        {
-          "id": "q1",
-          "category": "Arrondir au dixième",
+          "category": "Ouvrir des parenthèses",
           "difficulty": 1,
-          "statement": "Arrondis le nombre $4{,}36$ au dixième le plus proche.",
-          "explanation": "Pour arrondir au dixième, on regarde le chiffre des centièmes. Ici, c'est $6$ : on augmente donc le chiffre des dixièmes de $1$. Résultat : $4{,}4$.",
-          "answer": "4,4"
+          "statement": "Développe et réduis : $-(2x-7)$.",
+          "answer": "-2x+7",
+          "explanation": "$-(2x-7)=-2x+7$.",
+          "acceptedAnswers": [
+            "-2*x+7",
+            "7-2*x",
+            "7-2x"
+          ]
         },
         {
-          "id": "q2",
-          "category": "Arrondir à l'unité",
+          "id": "q12",
+          "category": "Ouvrir des parenthèses",
+          "difficulty": 2,
+          "statement": "Développe et réduis : $2(x+3)+x$.",
+          "answer": "3x+6",
+          "explanation": "$2x+6+x=3x+6$.",
+          "acceptedAnswers": [
+            "6+3x",
+            "3*x+6",
+            "6+3*x"
+          ]
+        },
+        {
+          "id": "methode-16",
+          "type": "explanation",
+          "category": "Comprendre une égalité",
+          "difficulty": 0,
+          "statement": "## Comprendre une égalité\n\nUne égalité fonctionne comme une balance en équilibre. Les deux membres, situés à gauche et à droite du signe $=$, ont la même valeur.\n\n### 1. Identifie les éléments de l'équation\n\n- Repère les deux membres de l'égalité.\n\n- Souligne les nombres connus.\n\n- Entoure l'inconnue (la lettre dont on cherche la valeur).\n\nPar exemple, dans $3x+5=20$, le membre de gauche est $3x+5$, celui de droite est $20$ et l'inconnue est $x$.\n\n### 2. Transforme l'égalité\n\nPour conserver l'équilibre, effectue la même opération sur les deux membres.\n\n**Les quatre règles à connaître :**\n\n- **Addition :** ajoute le même nombre aux deux membres.\n\n$$A=B\\quad\\Rightarrow\\quad A+3=B+3$$\n\n- **Soustraction :** soustrais le même nombre aux deux membres.\n\n$$A=B\\quad\\Rightarrow\\quad A-3=B-3$$\n\n- **Multiplication :** multiplie les deux membres par le même nombre non nul.\n\n$$A=B\\quad\\Rightarrow\\quad 2A=2B$$\n\n- **Division :** divise les deux membres par le même nombre non nul.\n\n$$A=B\\quad\\Rightarrow\\quad \\frac{A}{2}=\\frac{B}{2}$$\n\n### 3. Vérifie une solution\n\nPour vérifier si une valeur est solution d'une équation, remplace l'inconnue par cette valeur et calcule séparément les deux membres.\n\n**Exemple :** vérifions si $x=5$ est solution de $3x+5=20$.\n\nMembre de gauche : $3\\times5+5=15+5=20$.\n\nMembre de droite : $20$.\n\nLes deux membres sont égaux : $x=5$ est bien une solution.\n\n### Attention aux erreurs fréquentes !\n\n- N'effectue jamais une opération sur un seul membre de l'égalité.\n\n- Ne divise jamais par zéro.\n\n- Ne multiplie pas les deux membres par zéro, car tu risques de modifier l'ensemble des solutions.\n\n- Le signe $=$ signifie que les deux membres ont la même valeur.",
+          "answer": "",
+          "explanation": "",
+          "figure": {
+            "src": "/figures/methode-16.svg",
+            "alt": "Deux balances équilibrées : A = B puis A + 3 = B + 3.",
+            "caption": "La même opération dans les deux membres."
+          }
+        },
+        {
+          "id": "q17",
+          "category": "Comprendre une égalité",
           "difficulty": 1,
-          "statement": "Quel est l'arrondi de $12{,}49$ à l'unité la plus proche ?",
-          "explanation": "On regarde le chiffre des dixièmes : $4$ est inférieur à $5$. On conserve donc $12$ comme partie entière.",
-          "answer": "12"
+          "statement": "$x+4=9$ : l’égalité est-elle vraie pour $x=5$ ? (oui/non)",
+          "answer": "oui",
+          "explanation": "$5+4=9$.",
+          "acceptedAnswers": [
+            "vrai"
+          ]
         },
         {
-          "id": "q5",
-          "category": "Arrondis avec retenue",
-          "difficulty": 3,
-          "statement": "Arrondis $9{,}996$ au centième le plus proche.",
-          "explanation": "Le chiffre des millièmes est $6$, donc on augmente le chiffre des centièmes ($9$). La retenue se propage : $9{,}996$ s'arrondit à $10{,}00$ au centième.",
-          "answer": "10,00"
+          "id": "q20",
+          "category": "Comprendre une égalité",
+          "difficulty": 2,
+          "statement": "Si $A=B$, complète : $A-6=\\ldots$",
+          "answer": "B-6",
+          "explanation": "$A-6=B-6$.",
+          "acceptedAnswers": []
+        },
+        {
+          "id": "q22",
+          "category": "Comprendre une égalité",
+          "difficulty": 2,
+          "statement": "On a $2x+3=11$. Soustrais 3 des deux côtés et réduis l'expression.",
+          "answer": "2x=8",
+          "explanation": "$2x+3-3=11-3$, donc $2x=8$.",
+          "acceptedAnswers": [
+            "2*x=8",
+            "8=2*x",
+            "8=2x"
+          ]
+        },
+        {
+          "id": "methode-27",
+          "type": "explanation",
+          "category": "Isoler une inconnue",
+          "difficulty": 0,
+          "statement": "## Isoler une inconnue\n\nRésoudre une équation, c'est trouver la ou les valeurs de l'inconnue qui rendent l'égalité vraie. Pour cela, on cherche à isoler l'inconnue dans un membre de l'égalité.\n\n**Objectif :** obtenir $x=$ une valeur.\n\n### 1. Analyse l'équation\n\n- Entoure l'inconnue.\n\n- Identifie les opérations appliquées à l'inconnue.\n\n- Repère dans quel ordre ces opérations sont effectuées.\n\n### 2. Utilise les opérations inverses\n\nPour isoler l'inconnue, défais les opérations dans l'ordre inverse, en effectuant la même opération sur les deux membres.\n\n**Les opérations inverses à connaître :**\n\n- **Addition → Soustraction :**\n\n$$x+3=8\\quad\\Rightarrow\\quad x=8-3=5$$\n\n- **Soustraction → Addition :**\n\n$$x-3=8\\quad\\Rightarrow\\quad x=8+3=11$$\n\n- **Multiplication → Division :**\n\n$$3x=12\\quad\\Rightarrow\\quad x=12\\div3=4$$\n\n- **Division → Multiplication :**\n\n$$\\frac{x}{3}=4\\quad\\Rightarrow\\quad x=4\\times3=12$$\n\n- **Carré d'une longueur → Racine carrée :**\n\n$$AB^2=25\\quad\\Rightarrow\\quad AB=\\sqrt{25}=5$$\n\n### 3. Résous l'équation étape par étape\n\n**Exemple :**\n\n$$2x-4=10$$\n\nAjoute 4 aux deux membres :\n\n$$2x=10+4=14$$\n\nDivise les deux membres par 2 :\n\n$$\\boxed{x=7}$$\n\n**Exemple avec une longueur :**\n\n$$AB^2+16=25$$\n\n$$AB^2=25-16=9$$\n\n$$\\boxed{AB=\\sqrt{9}=3}$$\n\n### 4. Vérifie ta solution\n\nRemplace l'inconnue par la valeur trouvée dans l'équation de départ.\n\nPour $x=7$ :\n\n$$2\\times7-4=14-4=10$$\n\nL'égalité est vraie : 7 est bien une solution.\n\n### Attention aux erreurs fréquentes !\n\n- Défaire les opérations dans l'ordre inverse.\n\n- Effectue toujours la même opération sur les deux membres.\n\n- Ne divise jamais par zéro.\n\n- L'équation $x^2=9$ possède deux solutions : $3$ et $-3$.\n\n- Une longueur ne peut pas être négative : pour $AB^2=9$, on garde uniquement $AB=3$.",
+          "answer": "",
+          "explanation": "",
+          "figure": {
+            "src": "/figures/methode-27.svg",
+            "alt": "Ajouter 4 aux deux membres, puis diviser les deux membres par 2.",
+            "caption": "On défait les opérations dans l’ordre inverse."
+          }
+        },
+        {
+          "id": "q24",
+          "category": "Isoler une inconnue",
+          "difficulty": 1,
+          "statement": "Résous et vérifie : $x+8=15$.\n\nEntre la valeur de $x$.",
+          "answer": "7",
+          "explanation": "$x=15-8=7$.",
+          "acceptedAnswers": [
+            "x=7"
+          ]
+        },
+        {
+          "id": "q28",
+          "category": "Isoler une inconnue",
+          "difficulty": 2,
+          "statement": "Résous : $2x+4=16$. Entre la valeur de $x$.",
+          "answer": "6",
+          "explanation": "$2x=16-4=12$, donc $x=6$.",
+          "acceptedAnswers": [
+            "x=6"
+          ]
+        },
+        {
+          "id": "q29",
+          "category": "Isoler une inconnue",
+          "difficulty": 2,
+          "statement": "$AB^2+9=25$. Calcule la longueur $AB$ en cm.",
+          "answer": "4",
+          "explanation": "$AB^2=25-9=16$, donc $AB=\\sqrt{16}=4$ cm.",
+          "acceptedAnswers": [
+            "4 cm",
+            "AB=4"
+          ]
+        },
+        {
+          "id": "methode-41",
+          "type": "explanation",
+          "category": "Théorème de Pythagore",
+          "difficulty": 0,
+          "statement": "## Théorème de Pythagore\n\nLe théorème de Pythagore permet de calculer la longueur d'un côté d'un triangle rectangle lorsqu'on connaît les longueurs des deux autres côtés.\n\n**Exemple :** Le triangle ABC est rectangle en A. On donne $AB=4$ cm et $BC=5$ cm. Calcule la longueur $AC$.\n\n### 1. Identifie les côtés du triangle\n\n- Vérifie que le triangle est rectangle.\n\n- Repère le sommet de l'angle droit.\n\n- Identifie les deux côtés qui forment l'angle droit : ils se rejoignent au sommet de l'angle droit.\n\n- Identifie l'hypoténuse : c'est le côté opposé à l'angle droit. C'est toujours le côté le plus long du triangle rectangle.\n\n**J'écris :** On sait que le triangle ABC est rectangle en A. Les côtés de l'angle droit sont AB et AC. L'hypoténuse est BC.\n\n### 2. Repère les longueurs connues et l'inconnue\n\n- $AB=4$ cm : côté de l'angle droit, connu.\n\n- $BC=5$ cm : hypoténuse, connue.\n\n- $AC=?$ : côté de l'angle droit, à calculer.\n\n**J'écris :** On connaît $AB=4$ cm et $BC=5$ cm. On cherche la longueur $AC$.\n\n### 3. Applique le théorème de Pythagore\n\nDans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés.\n\n**J'écris :** Le triangle ABC est rectangle en A. D'après le théorème de Pythagore :\n\n$$BC^2=AB^2+AC^2$$\n\nJe vérifie que l'hypoténuse est bien seule dans le membre de gauche et que je n'ai qu'une seule inconnue.\n\n### 4. Isole l'inconnue\n\nOn cherche $AC$. On commence par isoler $AC^2$ en soustrayant $AB^2$ aux deux membres :\n\n$$AC^2=BC^2-AB^2$$\n\nPour passer du carré d'une longueur à la longueur elle-même, on utilise la racine carrée.\n\nOn obtient :\n\n$$AC=\\sqrt{BC^2-AB^2}$$\n\n### 5. Remplace par les valeurs et calcule\n\n**J'écris :**\n\n$$AC=\\sqrt{5^2-4^2}$$\n\n$$AC=\\sqrt{25-16}$$\n\n$$AC=\\sqrt{9}$$\n\n$$\\boxed{AC=3\\text{ cm}}$$\n\n**Je conclus :** La longueur du segment [AC] est égale à 3 cm.\n\n**Je vérifie :**\n\n- $AC<BC$ : le côté calculé est plus court que l'hypoténuse.\n\n- $4^2+3^2=16+9=25=5^2$ : l'égalité de Pythagore est vérifiée.\n\n### Attention aux erreurs fréquentes !\n\n- Vérifie toujours que le triangle est rectangle avant d'appliquer le théorème.\n\n- Ne confonds pas l'hypoténuse et les côtés de l'angle droit.\n\n- Pour calculer l'hypoténuse, on additionne les carrés des deux autres côtés.\n\n- Pour calculer un côté de l'angle droit, on soustrait les carrés : carré de l'hypoténuse moins carré du côté connu.\n\n- La racine carrée porte sur tout le calcul entre ses limites.\n\n- Ne confonds pas $AC=\\sqrt{BC^2-AB^2}$ et $AC=BC-AB$.\n\n- N'oublie pas l'unité de longueur.",
+          "answer": "",
+          "explanation": "",
+          "figure": {
+            "src": "/figures/methode-41.svg",
+            "alt": "Triangle ABC rectangle en A, AB = 4 cm, BC = 5 cm, AC inconnue.",
+            "caption": "L’hypoténuse BC est opposée à l’angle droit."
+          }
+        },
+        {
+          "id": "q36",
+          "category": "Théorème de Pythagore",
+          "difficulty": 1,
+          "statement": "ABC est rectangle en A. AB = 6 cm et AC = 8 cm. Calcule BC.\n\nDonne le résultat en cm.",
+          "answer": "10",
+          "explanation": "$BC^2=6^2+8^2=100 ; BC=\\sqrt{100}=10$ cm.",
+          "acceptedAnswers": [
+            "10 cm"
+          ]
+        },
+        {
+          "id": "q39",
+          "category": "Théorème de Pythagore",
+          "difficulty": 2,
+          "statement": "JKL est rectangle en K. JL = 11 m et KL = 6 m. Calcule JK.\n\nDonne le résultat en mètres, au centimètre près (deux décimales).",
+          "answer": "9,22",
+          "explanation": "$$JK^2=11^2-6^2=121-36=85$$\n\n$$JK=\\sqrt{85}\\approx9,22\\ \\mathrm{m}$$",
+          "acceptedAnswers": [
+            "9.22",
+            "9,22 m",
+            "9.22 m"
+          ]
+        },
+        {
+          "id": "q41",
+          "category": "Théorème de Pythagore",
+          "difficulty": 2,
+          "statement": "Une échelle de 5 m est posée contre un mur vertical. Son pied est à 3 m du mur, sur un sol horizontal. À quelle hauteur arrive-t-elle ? Donne le résultat en m.",
+          "answer": "4",
+          "explanation": "$h^2=5^2-3^2=16$, donc $h=\\sqrt{16}=4$ m.",
+          "acceptedAnswers": [
+            "4 m"
+          ]
+        },
+        {
+          "id": "methode-34",
+          "type": "explanation",
+          "category": "Calculer une aire",
+          "difficulty": 0,
+          "statement": "## Calculer une aire\n\nL'aire représente la mesure de la surface occupée par une figure. Pour calculer l'aire d'une figure complexe, on peut la décomposer ou la compléter pour obtenir des figures simples dont on sait calculer l'aire.\n\n### 1. Analyse la figure\n\n- Reproduis la figure dans ton carnet.\n\n- Identifie précisément la surface dont tu dois calculer l'aire.\n\n- Repère les longueurs connues et les longueurs manquantes.\n\nSi la figure est simple et que toutes les longueurs nécessaires sont connues, calcule directement son aire.\n\n### 2. Décompose ou complète la figure si nécessaire\n\nSi la figure est complexe et que tu ne connais pas directement sa formule d'aire :\n\n- Décompose ou complète la figure pour obtenir des carrés ou des rectangles.\n\n- Trace les lignes de séparation ou de construction en pointillés.\n\n- Numérote les différentes parties : 1, 2, 3…\n\n- Calcule les longueurs manquantes si nécessaire.\n\nTu peux également compléter la figure pour former un grand rectangle, puis soustraire l'aire des parties ajoutées.\n\n### 3. Choisis les formules adaptées\n\n**Les formules à connaître :**\n\n- **Carré :** côté × côté.\n\n$$A=c^2$$\n\n- **Rectangle :** longueur × largeur.\n\n$$A=L\\times l$$\n\n**Cas du triangle rectangle :** un triangle rectangle représente la moitié d'un rectangle dont les dimensions correspondent aux longueurs des deux côtés de l'angle droit. Pour calculer son aire, complète le triangle pour former un rectangle, calcule l'aire du rectangle, puis divise le résultat par deux.\n\n### 4. Calcule l'aire de chaque partie\n\n**Exemple :** un rectangle de 6 cm sur 4 cm est prolongé par un triangle rectangle dont les côtés de l'angle droit mesurent 3 cm et 4 cm.\n\n**J'écris :** La figure est composée de deux parties : un rectangle (1) et un triangle rectangle (2).\n\n**Partie 1 — Aire du rectangle :**\n\n$$A_1=6\\times4=24\\ \\mathrm{cm}^2$$\n\n**Partie 2 — Aire du triangle rectangle :**\n\nJe complète le triangle rectangle pour former un rectangle de dimensions 3 cm et 4 cm.\n\nJe calcule l'aire de ce rectangle :\n\n$$3\\times4=12\\ \\mathrm{cm}^2$$\n\nLe triangle représente la moitié de ce rectangle. Je divise donc son aire par deux :\n\n$$A_2=12\\div2=6\\ \\mathrm{cm}^2$$\n\n### 5. Calcule l'aire totale\n\nSelon la figure, additionne ou soustrais les aires des différentes parties. Si la surface recherchée représente une fraction d'une autre surface, adapte le calcul en conséquence.\n\nDans notre exemple, on additionne les deux aires :\n\n$$A=A_1+A_2$$\n\n$$A=24+6$$\n\n$$\\boxed{A=30\\ \\mathrm{cm}^2}$$\n\n**Je conclus :** L'aire totale de la figure est égale à 30 cm².\n\n### Attention aux erreurs fréquentes !\n\n- Ne confonds pas l'aire (la mesure de la surface) et le périmètre (la longueur du contour).\n\n- Utilise la même unité pour toutes les longueurs avant de calculer.\n\n- Vérifie que tu calcules bien l'aire de la surface demandée.\n\n- N'oublie pas de diviser par deux l'aire du rectangle construit pour obtenir l'aire du triangle rectangle.\n\n- Ne compte aucune surface deux fois.\n\n- N'oublie pas les unités d'aire : $\\mathrm{mm}^2$, $\\mathrm{cm}^2$, $\\mathrm{m}^2$…",
+          "explanation": "",
+          "figure": {
+            "src": "/figures/methode-34.svg",
+            "alt": "Rectangle 6 × 4 cm et triangle rectangle 3 × 4 cm, complété en pointillés pour former un rectangle.",
+            "caption": "Le triangle représente la moitié du rectangle complété : 12 ÷ 2 = 6 cm²."
+          },
+          "answer": ""
+        },
+        {
+          "id": "q30",
+          "category": "Calculer une aire",
+          "difficulty": 1,
+          "statement": "Un carré de côté 7 cm. Calcule son aire.\n\nDonne le résultat en cm².",
+          "answer": "49",
+          "explanation": "$7\\times7=49$ cm².",
+          "acceptedAnswers": [
+            "49 cm2",
+            "49 cm^2",
+            "49 cm²"
+          ]
+        },
+        {
+          "id": "q31",
+          "category": "Calculer une aire",
+          "difficulty": 1,
+          "statement": "Un rectangle de longueur 9 cm et de largeur 4 cm. Calcule son aire.\n\nDonne le résultat en cm².",
+          "answer": "36",
+          "explanation": "$9\\times4=36$ cm².",
+          "acceptedAnswers": [
+            "36 cm2",
+            "36 cm^2",
+            "36 cm²"
+          ]
+        },
+        {
+          "id": "q34",
+          "category": "Calculer une aire",
+          "difficulty": 2,
+          "statement": "Une figure est composée d’un rectangle de 8 cm sur 5 cm et d’un triangle rectangle de base 4 cm et de hauteur 5 cm. Calcule l’aire totale en cm².",
+          "answer": "50",
+          "explanation": "$8\\times5+(4\\times5)\\div2=40+10=50$ cm².",
+          "acceptedAnswers": [
+            "50 cm2",
+            "50 cm^2",
+            "50 cm²"
+          ]
         }
       ]
     }
