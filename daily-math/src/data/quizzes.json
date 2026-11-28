@@ -309,7 +309,7 @@
           "id": "q34",
           "category": "Calculer une aire",
           "difficulty": 2,
-          "statement": "Une figure est composée d’un rectangle de 8 cm sur 5 cm et d’un triangle rectangle de base 4 cm et de hauteur 5 cm. Calcule l’aire totale en cm².",
+          "statement": "Une figure est composée d’un rectangle de 8 cm sur 5 cm et d’un triangle rectangle dont les deux côtés de l’angle droit mesurent 4 cm et 5 cm. Calcule l’aire totale en cm².",
           "answer": "50",
           "explanation": "$8\\times5+(4\\times5)\\div2=40+10=50$ cm².",
           "acceptedAnswers": [

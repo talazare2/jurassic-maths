@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 
 import MathText from './components/MathText'
@@ -31,6 +31,7 @@ function QuizApp({ testMode = false }: { testMode?: boolean }) {
   const [inputAnswer, setInputAnswer] = useState('')
   const [session,setSession] = useState<Session|null>(() => testMode ? {quiz: quizData.quizzes[0] as DailyQuiz, attemptId:'test', answers:{}, visited:{}} : null)
   const [validationError,setValidationError] = useState('')
+  const [restartError,setRestartError] = useState('')
   const [busy,setBusy] = useState(false)
   const [loadError,setLoadError] = useState(false)
   const [reload,setReload] = useState(0)
@@ -45,8 +46,11 @@ function QuizApp({ testMode = false }: { testMode?: boolean }) {
     }).catch(()=>{if(active)setLoadError(true)})
     return ()=>{active=false}
   },[reload,testMode])
+  useLayoutEffect(()=>{
+    window.scrollTo({top:0,left:0,behavior:'instant'})
+  },[questionIndex,session?.attemptId])
   useEffect(()=>{
-    if(!showDinosaur && !busy) document.querySelector<HTMLElement>('#student-answer, #next-page')?.focus()
+    if(!showDinosaur && !busy && session?.quiz.questions[questionIndex]?.type !== 'explanation') document.querySelector<HTMLElement>('#student-answer, #next-page')?.focus({preventScroll:true})
   },[questionIndex,session,showDinosaur,busy])
 
   useEffect(() => {
@@ -88,10 +92,16 @@ function QuizApp({ testMode = false }: { testMode?: boolean }) {
     finally{setBusy(false)}
   }
   function handleSubmit(event:FormEvent<HTMLFormElement>){event.preventDefault();if(submitted||busy)return;const actual=inputAnswer.trim();if(!actual||actual.length>120){setValidationError('Entre une réponse de 1 à 120 caractères.');return}void advance(actual)}
-  function restartTest(){
-    if (!testMode || !session) return
-    if (!finished && !window.confirm('Recommencer le test depuis le début ?')) return
-    setSession({...session,answers:{},visited:{}});go(0);setBusy(false);setUseGifFallback(false)
+  async function restartQuiz(){
+    if (!session || busy) return
+    if (!finished && !window.confirm(testMode ? 'Recommencer le test depuis le début ?' : 'Recommencer depuis le début ? Cette tentative restera visible par le professeur.')) return
+    setBusy(true);setValidationError('');setRestartError('')
+    try {
+      const fresh:Session = testMode ? {...session,answers:{},visited:{}} : await post('/api/quiz/session',{visitorId:getBrowserId(),restart:true})
+      setSession(fresh);go(0);setUseGifFallback(false)
+      window.scrollTo({top:0,left:0,behavior:'instant'})
+    } catch {setRestartError('Impossible de recommencer. Ta tentative actuelle est conservée. Réessaie.')}
+    finally {setBusy(false)}
   }
   function skipQuestion(){
     if (!testMode || !session || !question || busy || showDinosaur) return
@@ -111,7 +121,8 @@ function QuizApp({ testMode = false }: { testMode?: boolean }) {
       </header>
 
       <main className="focus-card" aria-label="Défi de mathématiques">
-        {testMode ? <div className="test-toolbar"><div><strong>MODE TEST · Entraînement libre</strong><small>Essais illimités · Aucun résultat ni suivi envoyé au professeur.</small></div><div className="test-actions"><button type="button" onClick={restartTest}>↻ Recommencer</button><a href="/">Mode élève →</a></div></div> : <p className="tracking-notice">Pendant le défi, les changements d’onglet et les pertes de focus ainsi que les durées sont enregistrés pour le professeur. La copie des énoncés est désactivée. Le collage des réponses reste autorisé.</p>}
+        {testMode ? <div className="test-toolbar"><div><strong>MODE TEST · Entraînement libre</strong><small>Essais illimités · Aucun résultat ni suivi envoyé au professeur.</small></div><div className="test-actions"><button type="button" disabled={busy} onClick={restartQuiz}>↻ Recommencer depuis le début</button><a href="/">Mode élève →</a></div></div> : <><p className="tracking-notice">Pendant le défi, les changements d’onglet et les pertes de focus ainsi que les durées sont enregistrés pour le professeur. La copie des énoncés est désactivée. Le collage des réponses reste autorisé. Chaque nouvelle tentative est enregistrée.</p><div className="restart-row"><button type="button" disabled={busy} onClick={restartQuiz}>↻ Recommencer depuis le début</button></div></>}
+        {restartError && <p className="restart-error" role="alert">{restartError}</p>}
         <div className="card-head">
           <span className="head-topic">{finished ? 'Défi terminé' : question?.category}</span>
           <span className="question-number">{finished ? `${totalQuestions} / ${totalQuestions}` : question?.type==='explanation' ? 'Explication' : `Question ${currentNumber} / ${totalQuestions}`}</span>
@@ -131,7 +142,7 @@ function QuizApp({ testMode = false }: { testMode?: boolean }) {
             <div className="big-score" aria-label={`Score : ${score} sur ${totalQuestions}`}>{score}<span> / {totalQuestions}</span></div>
             <p>Bravo, tu as terminé les exercices.</p>
             {testMode && <p>Questions passées : {Object.values(session.answers).filter(a=>a.skipped).length}</p>}
-            {testMode && <button className="primary-button" onClick={restartTest}>↻ Refaire le quiz</button>}
+            <button className="primary-button" disabled={busy} onClick={restartQuiz}>↻ Refaire le quiz</button>
             
           </section>
         ) : question && (
@@ -155,7 +166,6 @@ function QuizApp({ testMode = false }: { testMode?: boolean }) {
                 <label htmlFor="student-answer">Ta réponse</label>
                 <input
                   id="student-answer"
-                  autoFocus
                   disabled={busy}
                   type="text"
                   inputMode="text"

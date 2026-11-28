@@ -334,3 +334,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); out
 .lesson-figure img { display: block; width: 100%; height: auto; }
 .lesson-figure figcaption { font-size: 13px; line-height: 1.25; color: #405447; margin: 4px 0 0; }
 @media (max-width: 760px) { .lesson-with-figure { display: flex; flex-direction: column-reverse; gap: 12px; } .lesson-with-figure > .lesson-text { width: 100%; } .lesson-figure { width: min(100%, 340px); box-sizing: border-box; align-self: center; } }
+
+.restart-row { display:flex; justify-content:flex-end; padding: 8px 20px; }
+.restart-row button { border:1px solid #d8ded6; background:#fff; color:#405831; border-radius:8px; padding:8px 12px; font-size:14px; }
+.restart-error { color:#a32525; padding:0 20px; }
+.workspace-lesson { justify-content:flex-start; }
+html { scroll-behavior:auto; }

@@ -352,7 +352,7 @@ async function handle(req, res) {
         await client.query('BEGIN')
         await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[quizKey])
         const found = await client.query(`SELECT payload FROM homework_attempts WHERE quiz_key=$1 AND started_at >= NOW() - ($4::integer * INTERVAL '1 day') AND (visitor_id=$2 OR payload->>'lastIp'=$3 OR payload->>'firstIp'=$3) ORDER BY (visitor_id=$2) DESC, started_at DESC LIMIT 1 FOR UPDATE`,[quizKey,body.visitorId,ip,RETENTION_DAYS])
-        let attempt = found.rows[0]?.payload
+        let attempt = body.restart === true ? undefined : found.rows[0]?.payload
         if (!attempt) {
           attempt = makeAttempt({...body,attemptId:crypto.randomUUID()},ip,quiz,quizKey)
           await client.query('INSERT INTO homework_attempts(attempt_id,visitor_id,quiz_key,payload) VALUES ($1,$2,$3,$4::jsonb)',[attempt.attemptId,attempt.visitorId,quizKey,JSON.stringify(attempt)])
