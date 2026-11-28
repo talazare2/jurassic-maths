@@ -43,7 +43,7 @@
           "id": "q4",
           "category": "Réduire une expression",
           "difficulty": 2,
-          "statement": "Réduis : $5AB+2BC-3AB+BC$.",
+          "statement": "Réduis : $5AB+2BC-3AB+BC$. ",
           "answer": "2AB+3BC",
           "explanation": "$(5AB-3AB)+(2BC+BC)=2AB+3BC$.",
           "acceptedAnswers": [
@@ -68,7 +68,7 @@
           "id": "q5",
           "category": "Réduire une expression",
           "difficulty": 2,
-          "statement": "Réduis : $6x^2+3x-2x^2$.",
+          "statement": "Réduis : $6x^2+3x-2x^2$.\n\n *Pour saisir une puissance dans ta réponse, utilise le symbole ^. Par exemple, pour répondre $x^2$, écris x^2.*",
           "answer": "4x^2+3x",
           "explanation": "$6x^2-2x^2=4x^2$, donc $4x^2+3x$.",
           "acceptedAnswers": [
