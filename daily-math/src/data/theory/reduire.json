@@ -1,0 +1,27 @@
+{
+  "quizzes": [
+    {
+      "id": "reduire",
+      "date": "2026-12-06",
+      "title": "Réduire une expression",
+      "questions": [
+        {
+          "id": "methode-1",
+          "type": "explanation",
+          "category": "Réduire une expression",
+          "difficulty": 0,
+          "statement": "## Réduire une expression\n\nDans une expression littérale, les lettres représentent des nombres. La partie littérale d'un terme peut être une lettre ou une combinaison de lettres : $x$, $a$, $y^2$, $ab$…\n\n**Attention à la notation :**\n\n- En géométrie, $AB$ désigne la longueur du segment $[AB]$ et $AB=BA$.\n\n- En calcul littéral, $ab=a\\times b$.\n\n### Comment réduire une expression ?\n\n**1. Identifie les termes et leurs familles.**\n\nRepère chaque terme avec son signe. Dans ton carnet, souligne de la même couleur les termes ayant la même partie littérale.\n\nPar exemple, dans l'expression :\n\n$$\\underbrace{x+2x}_{\\text{famille de }x}+\\underbrace{a}_{\\text{famille de }a}+\\underbrace{5}_{\\text{nombre}}+\\underbrace{x^2}_{\\text{famille de }x^2}$$\n\nOn distingue quatre familles : les termes en $x$, les termes en $a$, les nombres et les termes en $x^2$.\n\nOn ne peut additionner ou soustraire que les termes d'une même famille.\n\n**2. Réduis chaque famille.**\n\nAdditionne ou soustrais les coefficients des termes d'une même famille, sans modifier leur partie littérale.\n\n**Exemple :**\n\n$$3x^2+5x-2+4x-x^2+7$$\n\n$$=(3x^2-x^2)+(5x+4x)+(-2+7)$$\n\n$$=\\boxed{2x^2+9x+5}$$\n\n**Exemple avec des longueurs :**\n\n$$2AB+3BC+AB-BC=3AB+2BC$$\n\n### Attention aux erreurs fréquentes !\n\n- $5x+3$ ne peut pas être réduit.\n\n- $x+x=2x$\n\n- $x\\times x=x^2$\n\n- Pour multiplier des termes, on multiplie les coefficients entre eux et les parties littérales entre elles : $2x\\times3x=6x^2$.",
+          "answer": "",
+          "explanation": "",
+          "figure": {
+            "src": "/figures/methode-1.svg",
+            "alt": "Les termes x et 2x sont bleus, a violet, 5 orange et x² vert.",
+            "caption": "Une couleur par famille de termes."
+          },
+          "topic": "reduire"
+        }
+      ],
+      "topic": "reduire"
+    }
+  ]
+}

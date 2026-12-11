@@ -1,0 +1,57 @@
+{
+  "quizzes": [
+    {
+      "id": "puissances-20261211",
+      "topic": "puissances",
+      "date": "2026-12-11",
+      "title": "Puissances",
+      "questions": [
+        {
+          "id": "puissances-20261211-q1",
+          "topic": "puissances",
+          "category": "Puissances",
+          "difficulty": 1,
+          "statement": "Calcule $(-3)^4$.",
+          "answer": "81",
+          "explanation": "(−3) × (−3) × (−3) × (−3) = 81."
+        },
+        {
+          "id": "puissances-20261211-q2",
+          "topic": "puissances",
+          "category": "Puissances",
+          "difficulty": 1,
+          "statement": "Calcule $-4^2$.",
+          "answer": "-16",
+          "explanation": "Sans parenthèses, −4² = −(4 × 4) = −16."
+        },
+        {
+          "id": "puissances-20261211-q3",
+          "topic": "puissances",
+          "category": "Puissances",
+          "difficulty": 2,
+          "statement": "Écris $5^{-2}$ sous forme de fraction irréductible (a/b).",
+          "answer": "1/25",
+          "explanation": "5⁻² = 1/5² = 1/25."
+        },
+        {
+          "id": "puissances-20261211-q4",
+          "topic": "puissances",
+          "category": "Puissances",
+          "difficulty": 3,
+          "statement": "Écris $\\frac{(2^3)^2\\times 2^{-1}}{2^2}$ sous la forme $2^n$. Donne uniquement l’exposant n.",
+          "answer": "3",
+          "explanation": "n = 3 × 2 − 1 − 2 = 3."
+        },
+        {
+          "id": "puissances-20261211-q5",
+          "topic": "puissances",
+          "category": "Puissances",
+          "difficulty": 2,
+          "statement": "Écris 0,00056 en notation scientifique sous la forme $a\\times10^n$. Donne uniquement l’exposant n.",
+          "answer": "-4",
+          "explanation": "0,00056 = 5,6 × 10⁻⁴. Donc n = −4."
+        }
+      ]
+    }
+  ]
+}

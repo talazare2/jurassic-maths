@@ -1,4 +1,5 @@
 export type Question = {
+  topic?: string
   type?: 'explanation'
   id: string
   category: string
@@ -12,7 +13,8 @@ export type Question = {
 }
 
 export type DailyQuiz = {
-  id: number
+  topic?: string
+  id: number | string
   date: string
   title: string
   questions: Question[]

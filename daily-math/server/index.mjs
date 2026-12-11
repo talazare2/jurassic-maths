@@ -1,3 +1,4 @@
+import { buildCatalog } from '../src/lib/buildCatalog.mjs'
 // Jurassic Maths: same-origin backend + Neon Postgres for one-student tracking.
 // Install dependency: npm install pg
 // Run locally: node --env-file=.env server/index.mjs (Node >= 20.6).
@@ -11,7 +12,7 @@ import { isAnswerCorrect } from '../src/lib/checkAnswer.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = path.join(ROOT, 'dist')
-const QUIZZES_PATH = path.join(ROOT, 'src', 'data', 'quizzes.json')
+const QUIZZES_PATH = path.join(ROOT, 'src', 'data', 'legacy', 'quizzes.json')
 const DATABASE_URL = process.env.DATABASE_URL || ''
 const PORT = Number(process.env.PORT || 3001)
 const TRUST_PROXY = process.env.TRUST_PROXY === 'true' // ONLY if behind a trusted proxy.
@@ -87,7 +88,7 @@ function authorized(req) {
 }
 function requireAdmin(req) { if (!authorized(req)) throw error(401, 'Teacher login required') }
 function sessionCookie(token, maxAge) {
-  return `jurassic_admin=${token}; HttpOnly; SameSite=Strict; Path=/api; Max-Age=${maxAge}${IS_PRODUCTION ? '; Secure' : ''}`
+  return `jurassic_admin=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${maxAge}${IS_PRODUCTION ? '; Secure' : ''}`
 }
 function rateLimit(map, key, max, durationMs) {
   const now = Date.now()
@@ -98,18 +99,25 @@ function rateLimit(map, key, max, durationMs) {
   if (map.size > 2000) for (const [k, v] of map) if (v.until < now) map.delete(k)
   if (item.count > max) throw error(429, 'Too many requests; try later')
 }
-let teacherPages = []
-function readQuiz() {
-  let parsed
-  try { parsed = JSON.parse(fs.readFileSync(QUIZZES_PATH, 'utf8')) }
-  catch { throw error(503, 'Quiz JSON is missing on server') }
-  const quiz = parsed.quizzes?.[0]
-  if (!quiz || !Array.isArray(quiz.questions) || !quiz.questions.length) throw error(503, 'Quiz is not configured')
-  const quizKey = typeof quiz.id === 'string' && quiz.id.trim() ? quiz.id : String(quiz.title || 'jurassic-maths')
+let teacherPages = new Map()
+function readCatalog() {
+  const base = path.dirname(path.dirname(QUIZZES_PATH))
+  const files = fs.readdirSync(base,{recursive:true}).filter(f=>f.endsWith('.json')).sort().map(f=>[f,JSON.parse(fs.readFileSync(path.join(base,f),'utf8'))])
+  const entries = buildCatalog(files)
+  const catalog = new Map(entries.filter(e=>e.section!=='theory').map(e=>[e.key,e.quiz]))
+
+  return catalog
+}
+function readQuiz(key) {
+  const catalog=readCatalog()
+  const quizKey=key===undefined ? [...catalog.values()].find(q=>q.id===4)?.title : key
+  const quiz=catalog.get(quizKey)
+  if (!quiz) throw error(404,'Sujet introuvable')
+  const pages=quizKey.startsWith('archive-') ? [] : teacherPages.get(quizKey)||[]
   const questions = quiz.questions.flatMap(q => [
-    ...teacherPages.filter(p => p.anchor === String(q.id) && p.position === 'before').map(p => ({...p, type:'explanation', category:'Explication', answer:'', explanation:'', difficulty:0})),
+    ...pages.filter(p => p.anchor === String(q.id) && p.position === 'before').map(p => ({...p, type:'explanation', category:'Explication', answer:'', explanation:'', difficulty:0})),
     q,
-    ...teacherPages.filter(p => p.anchor === String(q.id) && p.position === 'after').map(p => ({...p, type:'explanation', category:'Explication', answer:'', explanation:'', difficulty:0}))
+    ...pages.filter(p => p.anchor === String(q.id) && p.position === 'after').map(p => ({...p, type:'explanation', category:'Explication', answer:'', explanation:'', difficulty:0}))
   ])
   return { quiz: {...quiz, questions}, quizKey }
 }
@@ -133,7 +141,10 @@ async function initDb() {
   )`)
   await pool.query('CREATE INDEX IF NOT EXISTS idx_homework_activity_attempt ON homework_activity(attempt_id)')
   await pool.query('CREATE TABLE IF NOT EXISTS homework_settings (key TEXT PRIMARY KEY, value JSONB NOT NULL)')
-  teacherPages = (await pool.query("SELECT value FROM homework_settings WHERE key = 'pages'")).rows[0]?.value || []
+  const settings=(await pool.query("SELECT key,value FROM homework_settings WHERE key = 'pages' OR key LIKE 'pages:%'")).rows
+  const legacyKey=readQuiz().quizKey
+  for (const row of settings) if(row.key==='pages') teacherPages.set(legacyKey,row.value||[])
+  for (const row of settings) if(row.key.startsWith('pages:')) teacherPages.set(row.key.slice(6),row.value||[])
   await pool.query('CREATE INDEX IF NOT EXISTS idx_homework_started_at ON homework_attempts(started_at DESC)')
 }
 async function getDb() {
@@ -295,7 +306,7 @@ function serveFile(req, res, pathname) {
 async function handle(req, res) {
   res.setHeader('X-Content-Type-Options', 'nosniff')
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
-  const {pathname} = new URL(req.url || '/', 'http://placeholder.local')
+  const {pathname,searchParams} = new URL(req.url || '/', 'http://placeholder.local')
   const method = req.method || 'GET'
   if (pathname.startsWith('/api/')) {
     if (method === 'POST' && !sameOrigin(req)) throw error(403, 'Cross-origin request rejected')
@@ -309,12 +320,12 @@ async function handle(req, res) {
       loginFailures.delete(`login:${ip}`)
       const token = crypto.randomBytes(32).toString('hex')
       sessions.set(sha(token), Date.now() + SESSION_MS)
-      return json(res, 200, {ok:true}, {'Set-Cookie':sessionCookie(token, 43200)})
+      return json(res, 200, {ok:true}, {'Set-Cookie':[sessionCookie(token, 43200), 'jurassic_admin=; HttpOnly; SameSite=Strict; Path=/api; Max-Age=0'+(IS_PRODUCTION?'; Secure':'')]})
     }
     if (pathname === '/api/admin/logout' && method === 'POST') {
       const token = cookies(req).jurassic_admin
       if (token) sessions.delete(sha(token))
-      return json(res, 200, {ok:true}, {'Set-Cookie':sessionCookie('', 0)})
+      return json(res, 200, {ok:true}, {'Set-Cookie':[sessionCookie('', 0), 'jurassic_admin=; HttpOnly; SameSite=Strict; Path=/api; Max-Age=0'+(IS_PRODUCTION?'; Secure':'')]})
     }
     if (pathname === '/api/admin/results' && method === 'GET') {
       requireAdmin(req)
@@ -330,23 +341,25 @@ async function handle(req, res) {
     }
     if (pathname === '/api/admin/pages' && method === 'GET') {
       requireAdmin(req)
-      return json(res, 200, {pages:teacherPages, questions:readQuiz().quiz.questions.filter(q => q.type !== 'explanation').map(q => ({id:q.id, statement:q.statement}))})
+      const {quiz,quizKey}=readQuiz(searchParams.get('topic')??undefined)
+      return json(res, 200, {pages:teacherPages.get(quizKey)||[], questions:quiz.questions.filter(q => q.type !== 'explanation').map(q => ({id:q.id, statement:q.statement}))})
     }
     if (pathname === '/api/admin/pages' && method === 'POST') {
       requireAdmin(req)
-      const {pages} = await readBody(req)
-      const ids = new Set(readQuiz().quiz.questions.filter(q => q.type !== 'explanation').map(q => String(q.id)))
+      const {pages,quizKey:requestedKey} = await readBody(req)
+      const {quiz,quizKey}=readQuiz(requestedKey)
+      const ids = new Set(quiz.questions.filter(q => q.type !== 'explanation').map(q => String(q.id)))
       if (!Array.isArray(pages) || pages.length > 100 || pages.some(p => !p || !validId(p.id) || !p.id.startsWith('page-') || !ids.has(p.anchor) || !['before','after'].includes(p.position) || typeof p.statement !== 'string' || !p.statement.trim() || p.statement.length > 8000) || new Set(pages.map(p => p.id)).size !== pages.length) throw error(400,'Pages invalides')
       const clean = pages.map(({id,anchor,position,statement}) => ({id,anchor,position,statement}))
-      await pool.query("INSERT INTO homework_settings(key,value) VALUES ('pages',$1::jsonb) ON CONFLICT(key) DO UPDATE SET value=EXCLUDED.value",[JSON.stringify(clean)])
-      teacherPages = clean
+      await pool.query("INSERT INTO homework_settings(key,value) VALUES ($1,$2::jsonb) ON CONFLICT(key) DO UPDATE SET value=EXCLUDED.value",['pages:'+quizKey,JSON.stringify(clean)])
+      teacherPages.set(quizKey,clean)
       return json(res,200,{ok:true})
     }
     if (pathname === '/api/quiz/session' && method === 'POST') {
       const ip = getIp(req), body = await readBody(req)
       if (!validId(body.visitorId)) throw error(400,'Invalid visitor')
       rateLimit(writeBudgets, `writes:${ip}`, 240, 15 * 60_000)
-      const {quiz,quizKey} = readQuiz()
+      const {quiz,quizKey} = readQuiz(body.quizKey)
       const client = await pool.connect()
       try {
         await client.query('BEGIN')
@@ -372,12 +385,11 @@ async function handle(req, res) {
           !['tab','window','away','question'].includes(body.kind) || !Number.isInteger(body.durationMs) ||
           body.durationMs<0 || body.durationMs>86400000 ||
           (['tab','window'].includes(body.kind) && body.durationMs!==0)) throw error(400,'Invalid activity')
-      const {quiz,quizKey}=readQuiz()
-      const result=await pool.query('SELECT payload FROM homework_attempts WHERE attempt_id=$1 AND quiz_key=$2',[body.attemptId,quizKey])
+      const result=await pool.query('SELECT payload FROM homework_attempts WHERE attempt_id=$1',[body.attemptId])
       const a=result.rows[0]?.payload
       if (!a || (a.visitorId!==body.visitorId && a.lastIp!==ip && a.firstIp!==ip)) throw error(403,'Attempt mismatch')
       rateLimit(activityBudgets, `activity:${body.attemptId}`, 300, 15*60_000)
-      if (body.kind==='question' && !(a.pages || quiz.questions).some(q=>q.type!=='explanation' && String(q.id)===body.questionId)) throw error(400,'Invalid question')
+      if (body.kind==='question' && !(a.pages || readQuiz(a.quizKey).quiz.questions).some(q=>q.type!=='explanation' && String(q.id)===body.questionId)) throw error(400,'Invalid question')
       await pool.query(`INSERT INTO homework_activity(event_id,attempt_id,kind,question_id,duration_ms)
         VALUES ($1,$2,$3,$4,$5) ON CONFLICT(event_id) DO NOTHING`,
         [body.eventId,body.attemptId,body.kind,body.kind==='question'?body.questionId:null,body.durationMs])
@@ -387,11 +399,13 @@ async function handle(req, res) {
       const ip=getIp(req), body=await readBody(req)
       rateLimit(writeBudgets, `writes:${ip}`, 240, 15 * 60_000)
       if (!validId(body.visitorId) || !validId(body.attemptId)) throw error(400,'Invalid identity')
-      const {quiz,quizKey}=readQuiz()
-      const result=await pool.query('SELECT payload FROM homework_attempts WHERE attempt_id=$1 AND quiz_key=$2',[body.attemptId,quizKey])
+      const result=await pool.query('SELECT payload FROM homework_attempts WHERE attempt_id=$1',[body.attemptId])
       const a=result.rows[0]?.payload
       if (!a || (a.visitorId !== body.visitorId && a.lastIp !== ip && a.firstIp !== ip)) throw error(403,'Attempt mismatch')
-      const pages=a.pages || quiz.questions
+      const quizKey=a.quizKey
+      if(body.quizKey!==undefined && body.quizKey!==quizKey) throw error(403,'Attempt mismatch')
+      const pages=a.pages || readQuiz(quizKey).quiz.questions
+      const quiz={title:a.quizTitle,questions:pages}
       const q=pages.find(q=>String(q.id)===body.questionId)
       if (!q || (q.type !== 'explanation' && (typeof body.answer !== 'string' || !body.answer.trim() || body.answer.length>120))) throw error(400,'Invalid answer')
       const attempt=await persistAttempt({...body,visitorId:a.visitorId},ip,{...quiz,questions:pages},quizKey,{questionId:String(q.id),order:pages.filter(x=>x.type!=='explanation').indexOf(q)+1,correct:q.type==='explanation'?false:isAnswerCorrect(body.answer,q),submittedAnswer:body.answer,expectedAnswer:q.answer,statement:q.statement})
@@ -400,6 +414,15 @@ async function handle(req, res) {
     throw error(404, 'API endpoint not found')
   }
   if (method !== 'GET' && method !== 'HEAD') throw error(405, 'Method not allowed')
+  const cleanPath = pathname.replace(/\/$/, '')
+  if (cleanPath === '/test') {
+    res.writeHead(302, {'Location':'/admin/test'+(searchParams.size?'?'+searchParams.toString():''), 'Cache-Control':'no-store'})
+    return res.end()
+  }
+  if (cleanPath === '/admin/test' && !authorized(req)) {
+    res.writeHead(302, {'Location':'/admin', 'Cache-Control':'no-store'})
+    return res.end()
+  }
   return serveFile(req, res, pathname)
 }
 

@@ -1,0 +1,37 @@
+{
+  "quizzes": [
+    {
+      "id": "archive-calcul-litteral",
+      "title": "Calcul littéral — anciens exercices",
+      "date": "",
+      "questions": [
+        {
+          "id": "2-q9",
+          "category": "Calcul littéral — simplification",
+          "difficulty": 3,
+          "statement": "Simplifie au maximum l'expression :\n$$2(x+3)-(x+6)$$",
+          "answer": "x",
+          "acceptedAnswers": [
+            "x"
+          ],
+          "explanation": "$2(x+3)-(x+6)=2x+6-x-6=x$.",
+          "topic": "calcul-litteral"
+        },
+        {
+          "id": "2-q10",
+          "category": "Calcul littéral — QCM",
+          "difficulty": 4,
+          "statement": "Développe et réduis l'expression suivante :\n$$a(a+b)+2(a-b)-(a^2-3b)+a$$\n\n**Choisis la bonne réponse :**\n**A.** $2a^2+ab+3a+b$\n**B.** $ab+3a-5b$\n**C.** $ab+3a+b$\n**D.** $2a+2b+3a$\n\n*Entre la lettre de ton choix.*",
+          "answer": "C",
+          "acceptedAnswers": [
+            "C",
+            "c"
+          ],
+          "explanation": "$a^2+ab+2a-2b-a^2+3b+a=ab+3a+b$. Bonne réponse : **C**.",
+          "topic": "calcul-litteral"
+        }
+      ],
+      "topic": "calcul-litteral"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "quizzes": [
+    {
+      "id": "thales-theoreme",
+      "date": "2026-12-11",
+      "title": "3. Le théorème de Thalès",
+      "topic": "thales-theoreme",
+      "questions": [
+        {
+          "id": "thales-theoreme-1",
+          "type": "explanation",
+          "category": "3. Le théorème de Thalès",
+          "difficulty": 0,
+          "statement": "## 3. Le théorème de Thalès\nÉnoncé. Soient deux droites (BM) et (CN) qui se coupent en A. Si les droites (MN) et (BC)\nsont parallèles, alors les longueurs des côtés des triangles AMN et ABC sont\nproportionnelles :\n\n\n$$\n\\frac{AM}{AB} = \\frac{AN}{AC} = \\frac{MN}{BC}\n$$\n\n\n\nEn mots : si on trace une parallèle à un côté du grand triangle, alors le petit triangle obtenu\nest une réduction (ou un agrandissement) du grand. Chaque longueur du petit est dans le\nmême rapport avec la longueur correspondante du grand.\n\nComment lire la formule. On met toujours les longueurs du même triangle sur la même\nligne de la fraction :\n\n\n\n\n\n![  | Petit triangle AMN | Grand triangle ABC ; Côté sur (AB) | AM | AB ; Côté sur (AC) | AN | AC ; Côté parallèle | MN | BC ](/figures/tables/thales-theoreme-1-table-12.svg)\n\n\n\n\nLes trois fractions AM/AB, AN/AC et MN/BC sont égales. Leur valeur commune est le\ncoefficient de réduction.\n\nDeux configurations à connaître.\n\nConfiguration « triangle » : M est entre A et B, N est entre A et C. Le petit triangle est\nà l'intérieur du grand.\nConfiguration « papillon » : A est entre M et B, et entre N et C. Les deux triangles sont\nopposés par le sommet A, comme les deux ailes d'un papillon. La formule reste la\nmême.\n\nDans les deux cas, ce qui compte : les deux droites se coupent en A, et (MN) est parallèle\nà (BC).\n\nUn peu d'histoire. Thalès de Milet est un savant grec qui vivait il y a environ 2 600 ans. On\nraconte qu'il a mesuré la hauteur d'une pyramide en comparant son ombre à celle d'un\nbâton : c'est exactement une situation de proportionnalité avec des parallèles (les rayons\ndu soleil).",
+          "answer": "",
+          "explanation": "",
+          "topic": "thales-theoreme",
+          "figure": {
+            "src": "/figures/thales-triangle.svg",
+            "alt": "3. Le théorème de Thalès"
+          }
+        },
+        {
+          "id": "thales-theoreme-2",
+          "type": "explanation",
+          "category": "3. Le théorème de Thalès",
+          "difficulty": 0,
+          "statement": "## 4. Méthode pas à pas et exemple résolu\nLa méthode en 4 étapes.\n\n1. Repérer le point où les deux droites se coupent (le point A) et la parallèle (MN) //\n(BC).\n2. Écrire le théorème avec ses conditions : « Dans le triangle ABC, M appartient à (AB), N\nappartient à (AC) et (MN) est parallèle à (BC). D'après le théorème de Thalès, on a… »\n3. Écrire les trois rapports égaux, avec les valeurs connues.\n4. Choisir deux rapports dont on connaît trois longueurs sur quatre, puis calculer avec le\nproduit en croix.\n\nExemple 1. Dans le triangle ABC, M appartient à (AB), N appartient à (AC) et (MN) // (BC).\nOn donne AM = 3 cm, AB = 9 cm, AN = 4 cm et MN = 5 cm. Calculer AC et BC.\n\nRédaction :\n\n\n\nDans le triangle ABC, M appartient à (AB), N appartient à (AC) et (MN) est parallèle à\n(BC). D'après le théorème de Thalès :\n\n\n$$\n\\frac{AM}{AB} = \\frac{AN}{AC} = \\frac{MN}{BC}\n$$\n\n\n\nOn remplace par les valeurs connues :\n\n\n$$\n\\frac{3}{9} = \\frac{4}{AC} = \\frac{5}{BC}\n$$\n\n\n\nCalcul de AC. On utilise 3/9 = 4/AC. Produit en croix : 3 × AC = 9 × 4 = 36, donc AC = 36 ÷ 3\n= 12 cm.\n\nCalcul de BC. On utilise 3/9 = 5/BC. Produit en croix : 3 × BC = 9 × 5 = 45, donc BC = 45 ÷ 3\n= 15 cm.\n\nVérification : 3/9 = 1/3 et 4/12 = 1/3 et 5/15 = 1/3. Les trois rapports sont bien égaux. Le\ncoefficient de réduction est 1/3.",
+          "answer": "",
+          "explanation": "",
+          "topic": "thales-theoreme",
+          "figure": {
+            "src": "/figures/thales-triangle.svg",
+            "alt": "3. Le théorème de Thalès"
+          }
+        },
+        {
+          "id": "thales-theoreme-3",
+          "type": "explanation",
+          "category": "3. Le théorème de Thalès",
+          "difficulty": 0,
+          "statement": "Exemple 2 (configuration papillon). Les droites (BM) et (CN) se coupent en A, avec A\nentre B et M, et A entre C et N. On sait que (BC) // (MN), AB = 4 cm, AM = 6 cm, AC = 5 cm.\nCalculer AN.\n\nD'après le théorème de Thalès :\n\n\n$$\n\\frac{AB}{AM} = \\frac{AC}{AN} = \\frac{BC}{MN}\n$$\n\n\n\nOn remplace : 4/6 = 5/AN. Produit en croix : 4 × AN = 6 × 5 = 30, donc AN = 30 ÷ 4 = 7,5 cm.",
+          "answer": "",
+          "explanation": "",
+          "topic": "thales-theoreme",
+          "figure": {
+            "src": "/figures/thales-papillon.svg",
+            "alt": "3. Le théorème de Thalès"
+          }
+        },
+        {
+          "id": "thales-theoreme-4",
+          "type": "explanation",
+          "category": "3. Le théorème de Thalès",
+          "difficulty": 0,
+          "statement": "## 5. Erreurs fréquentes\n\n\n\n![ Erreur | Ce qu'il faut faire ; Oublier de vérifier que (MN) est parallèle à (BC) | Sans parallèles, on ne peut pas utiliser Thalès. Toujours écrire la condition dans la rédaction. ; Mélanger petit et grand triangle dans une fraction | Garder petit au-dessus, grand en dessous, dans toutes les fractions. ; Écrire AM/MB à la place de AM/AB | AB est le côté du grand triangle en entier. MB n'en est qu'un morceau. ; Utiliser Thalès pour prouver que deux droites sont parallèles | En 4e, Thalès sert à calculer des longueurs quand on sait que les droites sont parallèles. ; Oublier l'unité | Toujours écrire cm, m, etc. dans le résultat. ](/figures/tables/thales-theoreme-4-table-13.svg)\n",
+          "answer": "",
+          "explanation": "",
+          "topic": "thales-theoreme"
+        }
+      ]
+    }
+  ]
+}

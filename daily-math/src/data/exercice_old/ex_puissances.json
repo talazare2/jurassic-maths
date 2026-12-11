@@ -1,0 +1,21 @@
+{
+  "quizzes": [
+    {
+      "id": "archive-puissances",
+      "title": "Puissances — anciens exercices",
+      "date": "",
+      "questions": [
+        {
+          "id": "2-q8",
+          "category": "Puissances",
+          "difficulty": 2,
+          "statement": "Sans calculatrice, calcule :\n$$2^4+3^3$$",
+          "answer": "43",
+          "explanation": "$2^4=16$ et $3^3=27$, donc $16+27=43$.",
+          "topic": "puissances"
+        }
+      ],
+      "topic": "puissances"
+    }
+  ]
+}

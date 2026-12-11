@@ -1,0 +1,49 @@
+{
+  "quizzes": [
+    {
+      "id": "thales-theoreme-20261211",
+      "topic": "thales-theoreme",
+      "date": "2026-12-11",
+      "title": "Théorème de Thalès",
+      "questions": [
+        {
+          "id": "thales-theoreme-20261211-q1",
+          "topic": "thales-theoreme",
+          "category": "Théorème de Thalès",
+          "difficulty": 1,
+          "statement": "Dans le triangle ABC, M appartient à [AB], N appartient à [AC] et (MN) est parallèle à (BC). AM = 4 cm, AB = 10 cm et AN = 6 cm. Calcule AC en cm.",
+          "answer": "15",
+          "explanation": "D’après Thalès, $\\frac{4}{10}=\\frac{6}{AC}$. Donc 4 × AC = 60 et AC = 15 cm.",
+          "figure": {
+            "src": "/figures/exercices/thales-triangle-ex.svg",
+            "alt": "Triangles AMN et ABC, MN parallèle à BC.",
+            "caption": "Figure schématique, non à l’échelle."
+          }
+        },
+        {
+          "id": "thales-theoreme-20261211-q2",
+          "topic": "thales-theoreme",
+          "category": "Théorème de Thalès",
+          "difficulty": 2,
+          "statement": "Les droites (BM) et (CN) se coupent en A. A est entre B et M, et entre C et N. (BC) est parallèle à (MN). AB = 6 cm, AM = 9 cm et BC = 8 cm. Calcule MN en cm.",
+          "answer": "12",
+          "explanation": "D’après Thalès, $\\frac{6}{9}=\\frac{8}{MN}$. Donc 6 × MN = 72 et MN = 12 cm.",
+          "figure": {
+            "src": "/figures/exercices/thales-papillon-ex.svg",
+            "alt": "Configuration papillon : B, A, M alignés et C, A, N alignés ; BC parallèle à MN.",
+            "caption": "Figure schématique, non à l’échelle."
+          }
+        },
+        {
+          "id": "thales-theoreme-20261211-q3",
+          "topic": "thales-theoreme",
+          "category": "Théorème de Thalès",
+          "difficulty": 3,
+          "statement": "Un poteau vertical de 1,8 m projette une ombre de 1,2 m. Au même moment, un arbre vertical projette une ombre de 8 m sur le même sol horizontal. Les rayons du soleil sont parallèles. Calcule la hauteur de l’arbre en mètres.",
+          "answer": "12",
+          "explanation": "Les triangles sont en situation de proportionnalité (Thalès). $\\frac{h}{1,8}=\\frac{8}{1,2}$. Donc h = 1,8 × 8 ÷ 1,2 = 12 m."
+        }
+      ]
+    }
+  ]
+}

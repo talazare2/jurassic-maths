@@ -1,0 +1,86 @@
+{
+  "quizzes": [
+    {
+      "id": "archive-equations",
+      "title": "Isoler une inconnue — anciens exercices",
+      "date": "",
+      "questions": [
+        {
+          "id": "3-q24",
+          "category": "Isoler une inconnue",
+          "difficulty": 1,
+          "statement": "Résous et vérifie : $x+8=15$.\n\nEntre la valeur de $x$.",
+          "answer": "7",
+          "explanation": "$x=15-8=7$.",
+          "acceptedAnswers": [
+            "x=7"
+          ],
+          "topic": "equations"
+        },
+        {
+          "id": "3-q28",
+          "category": "Isoler une inconnue",
+          "difficulty": 2,
+          "statement": "Résous : $2x+4=16$. Entre la valeur de $x$.",
+          "answer": "6",
+          "explanation": "$2x=16-4=12$, donc $x=6$.",
+          "acceptedAnswers": [
+            "x=6"
+          ],
+          "topic": "equations"
+        },
+        {
+          "id": "3-q29",
+          "category": "Isoler une inconnue",
+          "difficulty": 2,
+          "statement": "$AB^2+9=25$. Calcule la longueur $AB$ en cm.",
+          "answer": "4",
+          "explanation": "$AB^2=25-9=16$, donc $AB=\\sqrt{16}=4$ cm.",
+          "acceptedAnswers": [
+            "4 cm",
+            "AB=4"
+          ],
+          "topic": "equations"
+        },
+        {
+          "id": "4-dec-q14",
+          "category": "Isoler une inconnue",
+          "difficulty": 2,
+          "statement": "Résous et vérifie : $5x-9=26$. Entre uniquement la valeur de $x$.",
+          "answer": "7",
+          "explanation": "On ajoute 9 aux deux membres :\n\n$$5x=26+9=35$$\n\nOn divise par 5 :\n\n$$x=35\\div5=7$$\n\nVérification : $5\\times7-9=35-9=26$.",
+          "acceptedAnswers": [
+            "x=7"
+          ],
+          "topic": "equations"
+        },
+        {
+          "id": "4-dec-q15",
+          "category": "Isoler une inconnue",
+          "difficulty": 3,
+          "statement": "Résous et vérifie : $3(2x-4)+x=23$. Entre uniquement la valeur de $x$.",
+          "answer": "5",
+          "explanation": "On développe puis on réduit :\n\n$$6x-12+x=23$$\n\n$$7x-12=23$$\n\nOn ajoute 12 : $7x=35$.\n\nOn divise par 7 : $x=5$.\n\nVérification : $3(2\\times5-4)+5=3\\times6+5=23$.",
+          "acceptedAnswers": [
+            "x=5"
+          ],
+          "topic": "equations"
+        },
+        {
+          "id": "4-dec-q16",
+          "category": "Isoler une inconnue",
+          "difficulty": 2,
+          "statement": "On donne $AB^2+36=100$. Calcule la longueur $AB$ en cm.",
+          "answer": "8",
+          "explanation": "$$AB^2=100-36=64$$\n\n$$AB=\\sqrt{64}=8\\text{ cm}$$\n\nUne longueur ne peut pas être négative.",
+          "acceptedAnswers": [
+            "8 cm",
+            "AB=8"
+          ],
+          "topic": "equations"
+        }
+      ],
+      "topic": "equations"
+    }
+  ]
+}

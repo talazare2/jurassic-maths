@@ -1,0 +1,22 @@
+{
+  "quizzes": [
+    {
+      "id": "arrondis",
+      "date": "2026-12-06",
+      "title": "Arrondis",
+      "questions": [
+        {
+          "id": "methode-arrondis",
+          "type": "explanation",
+          "category": "Arrondir un nombre",
+          "difficulty": 0,
+          "statement": "## Arrondir un nombre\n\nArrondir un nombre, c'est donner une valeur approchée avec la précision demandée.\n\n### 1. Identifie la précision demandée\n\nDans $247{,}8365$, les chiffres 2, 4 et 7 correspondent aux centaines, dizaines et unités ; 8, 3, 6 et 5 aux dixièmes, centièmes, millièmes et dix-millièmes.\n\n### 2. Applique la règle d'arrondi\n\nDans ton carnet, souligne le chiffre correspondant à la précision demandée et entoure le chiffre immédiatement à sa droite.\n\n- Si le chiffre entouré est 0, 1, 2, 3 ou 4, conserve le chiffre souligné.\n\n- Si le chiffre entouré est 5, 6, 7, 8 ou 9, augmente le chiffre souligné de 1.\n\nSupprime les chiffres décimaux inutiles et remplace, si nécessaire, les chiffres des rangs entiers inférieurs par des zéros.\n\n**Exemple :** au centième, $247{,}8365\\approx247{,}84$.\n\n### 3. Vérifie la précision du résultat\n\n- À la centaine : 200\n\n- À la dizaine : 250\n\n- À l'unité : 248\n\n- Au dixième : 247,8\n\n- Au centième : 247,84\n\n- Au millième : 247,837\n\n### Attention aux erreurs fréquentes !\n\n- Ne confonds pas dixième, centième et millième.\n\n- Si le chiffre à augmenter est 9, pense à la retenue.\n\n- N'arrondis pas les résultats intermédiaires. Arrondis directement le résultat final.\n\n- Utilise le symbole $\\approx$ pour indiquer une valeur approchée.",
+          "answer": "",
+          "explanation": "",
+          "topic": "arrondis"
+        }
+      ],
+      "topic": "arrondis"
+    }
+  ]
+}

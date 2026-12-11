@@ -1,0 +1,21 @@
+{
+  "quizzes": [
+    {
+      "id": "archive-fractions",
+      "title": "Fractions décimales — anciens exercices",
+      "date": "",
+      "questions": [
+        {
+          "id": "1-q4",
+          "category": "Fractions décimales",
+          "difficulty": 2,
+          "statement": "Écris la fraction décimale suivante sous forme décimale :$\\frac{347}{100}$ Puis arrondis-la au dixième le plus proche.",
+          "explanation": "$\\frac{347}{100}=3{,}47$. Le chiffre des centièmes est $7$, donc $3{,}47$ s'arrondit à $3{,}5$ au dixième.",
+          "answer": "3,5",
+          "topic": "fractions"
+        }
+      ],
+      "topic": "fractions"
+    }
+  ]
+}

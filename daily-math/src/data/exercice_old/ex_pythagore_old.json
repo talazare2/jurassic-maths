@@ -1,0 +1,79 @@
+{
+  "quizzes": [
+    {
+      "id": "pythagore",
+      "date": "2026-12-06",
+      "title": "Théorème de Pythagore",
+      "questions": [
+        {
+          "id": "dec-q17",
+          "category": "Théorème de Pythagore",
+          "difficulty": 2,
+          "statement": "Le triangle MNP est rectangle en N. On donne $MN=9$ cm et $NP=12$ cm. Calcule $MP$ en cm.\n\nRespecte la méthode de rédaction du cours. Reproduis le triangle dans ton carnet, indique les longueurs connues, marque l’angle droit et identifie l’hypoténuse.",
+          "answer": "15",
+          "explanation": "On sait que MNP est rectangle en N. Les côtés de l’angle droit sont [MN] et [NP]. L’hypoténuse est [MP].\n\nD’après le théorème de Pythagore :\n\n$$MP^2=MN^2+NP^2$$\n\n$$MP=\\sqrt{9^2+12^2}$$\n\n$$MP=\\sqrt{81+144}=\\sqrt{225}$$\n\n$$MP=15\\text{ cm}$$\n\nLa longueur du segment [MP] est égale à 15 cm.",
+          "acceptedAnswers": [
+            "15 cm",
+            "MP=15"
+          ],
+          "figure": {
+            "src": "/figures/dec-q17.svg",
+            "alt": "Triangle MNP rectangle en N, MN = 9 cm, NP = 12 cm, MP inconnue.",
+            "caption": "Figure schématique."
+          },
+          "topic": "pythagore"
+        },
+        {
+          "id": "dec-q18",
+          "category": "Théorème de Pythagore",
+          "difficulty": 2,
+          "statement": "Le triangle RST est rectangle en S. On donne $RT=17$ cm et $RS=8$ cm. Calcule $ST$ en cm.\n\nRespecte la méthode de rédaction du cours. Reproduis le triangle dans ton carnet, indique les longueurs connues, marque l’angle droit et identifie l’hypoténuse.",
+          "answer": "15",
+          "explanation": "On sait que RST est rectangle en S. Les côtés de l’angle droit sont [RS] et [ST]. L’hypoténuse est [RT].\n\nD’après le théorème de Pythagore :\n\n$$RT^2=RS^2+ST^2$$\n\n$$ST^2=RT^2-RS^2$$\n\n$$ST=\\sqrt{17^2-8^2}$$\n\n$$ST=\\sqrt{289-64}=\\sqrt{225}$$\n\n$$ST=15\\text{ cm}$$\n\nLa longueur du segment [ST] est égale à 15 cm.",
+          "acceptedAnswers": [
+            "15 cm",
+            "ST=15"
+          ],
+          "figure": {
+            "src": "/figures/dec-q18.svg",
+            "alt": "Triangle RST rectangle en S, RS = 8 cm, RT = 17 cm, ST inconnue.",
+            "caption": "Figure schématique."
+          },
+          "topic": "pythagore"
+        },
+        {
+          "id": "dec-q19",
+          "category": "Théorème de Pythagore",
+          "difficulty": 3,
+          "statement": "Un terrain rectangulaire ABCD mesure 12 m de longueur et 7 m de largeur ($AB=12$ m et $BC=7$ m). Une personne traverse le terrain en suivant la diagonale [AC]. Calcule $AC$ en mètres, au centimètre près.\n\nRespecte la méthode de rédaction du cours. Reproduis le triangle dans ton carnet, indique les longueurs connues, marque l’angle droit et identifie l’hypoténuse.",
+          "answer": "13,89",
+          "explanation": "ABCD est un rectangle, donc ABC est rectangle en B. Les côtés de l’angle droit sont [AB] et [BC]. L’hypoténuse est [AC].\n\nD’après le théorème de Pythagore :\n\n$$AC^2=AB^2+BC^2$$\n\n$$AC=\\sqrt{12^2+7^2}$$\n\n$$AC=\\sqrt{144+49}=\\sqrt{193}$$\n\n$$AC\\approx13{,}892443$$\n\nAu centième de mètre : $AC\\approx13{,}89\\text{ m}$.",
+          "acceptedAnswers": [
+            "13.89",
+            "13,89 m",
+            "13.89 m"
+          ],
+          "figure": {
+            "src": "/figures/dec-q19.svg",
+            "alt": "Rectangle ABCD, AB = 12 m, BC = 7 m, diagonale AC inconnue.",
+            "caption": "Figure schématique."
+          },
+          "topic": "pythagore"
+        },
+        {
+          "id": "q41",
+          "category": "Théorème de Pythagore",
+          "difficulty": 2,
+          "statement": "Une échelle de 5 m est posée contre un mur vertical. Son pied est à 3 m du mur, sur un sol horizontal. À quelle hauteur arrive-t-elle ? Donne le résultat en m.",
+          "answer": "4",
+          "explanation": "$h^2=5^2-3^2=16$, donc $h=\\sqrt{16}=4$ m.",
+          "acceptedAnswers": [
+            "4 m"
+          ],
+          "topic": "pythagore"
+        }
+      ],
+      "topic": "pythagore"
+    }
+  ]
+}

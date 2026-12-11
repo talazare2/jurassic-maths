@@ -1,0 +1,113 @@
+{
+  "quizzes": [
+    {
+      "id": "archive-arrondis",
+      "title": "Arrondis — anciens exercices",
+      "date": "",
+      "questions": [
+        {
+          "id": "4-dec-q1",
+          "category": "Arrondir un nombre",
+          "difficulty": 2,
+          "statement": "Arrondis $38{,}9976$ au centième.",
+          "answer": "39,00",
+          "explanation": "Le chiffre des centièmes est 9 et le suivant est 7. On augmente le chiffre des centièmes de 1, en propageant les retenues jusqu’aux unités.\n\n$$38{,}9976\\approx39{,}00$$\n\nLes deux zéros indiquent la précision demandée.",
+          "acceptedAnswers": [
+            "39.00",
+            "39",
+            "39,0",
+            "39.0"
+          ],
+          "topic": "arrondis"
+        },
+        {
+          "id": "4-dec-q2",
+          "category": "Arrondir un nombre",
+          "difficulty": 2,
+          "statement": "Arrondis $149\\,950{,}83$ à la centaine.",
+          "answer": "150000",
+          "explanation": "Le chiffre des centaines est 9 et celui des dizaines est 5. On augmente le chiffre des centaines de 1 en tenant compte des retenues.\n\n$$149\\,950{,}83\\approx150\\,000$$",
+          "acceptedAnswers": [
+            "150 000"
+          ],
+          "topic": "arrondis"
+        },
+        {
+          "id": "4-dec-q3",
+          "category": "Arrondir un nombre",
+          "difficulty": 2,
+          "statement": "Calcule $\\frac{257}{13}$ et arrondis le résultat au millième.",
+          "answer": "19,769",
+          "explanation": "$$257\\div13=19{,}769230\\ldots$$\n\nLe chiffre des millièmes est 9 et le suivant est 2 : on conserve le 9.\n\n$$\\frac{257}{13}\\approx19{,}769$$",
+          "acceptedAnswers": [
+            "19.769"
+          ],
+          "topic": "arrondis"
+        },
+        {
+          "id": "4-dec-q4",
+          "category": "Arrondir un nombre",
+          "difficulty": 2,
+          "statement": "Une corde mesure $12{,}9857$ m. Donne sa longueur en mètres, arrondie au centimètre près.",
+          "answer": "12,99",
+          "explanation": "$1\\text{ cm}=0{,}01\\text{ m}$. Il faut arrondir au centième de mètre. Le chiffre des centièmes est 8 et le suivant est 5.\n\n$$12{,}9857\\approx12{,}99\\text{ m}$$",
+          "acceptedAnswers": [
+            "12.99",
+            "12,99 m",
+            "12.99 m"
+          ],
+          "topic": "arrondis"
+        },
+        {
+          "id": "4-dec-q5",
+          "category": "Arrondir un nombre",
+          "difficulty": 3,
+          "statement": "Calcule $7{,}36\\times4{,}21+2{,}398$ et arrondis le résultat final au dixième.",
+          "answer": "33,4",
+          "explanation": "$$7{,}36\\times4{,}21=30{,}9856$$\n\n$$30{,}9856+2{,}398=33{,}3836$$\n\nLe chiffre des dixièmes est 3 et le suivant est 8.\n\n$$33{,}3836\\approx33{,}4$$\n\nIl ne faut pas arrondir avant de terminer le calcul.",
+          "acceptedAnswers": [
+            "33.4"
+          ],
+          "topic": "arrondis"
+        },
+        {
+          "id": "1-q3",
+          "category": "Arrondir au centième",
+          "difficulty": 2,
+          "statement": "Arrondis $7{,}285$ au centième le plus proche.",
+          "explanation": "Pour arrondir au centième, on regarde le chiffre des millièmes. C'est $5$ : le chiffre des centièmes passe de $8$ à $9$. On obtient $7{,}29$.",
+          "answer": "7,29",
+          "topic": "arrondis"
+        },
+        {
+          "id": "1-q1",
+          "category": "Arrondir au dixième",
+          "difficulty": 1,
+          "statement": "Arrondis le nombre $4{,}36$ au dixième le plus proche.",
+          "explanation": "Pour arrondir au dixième, on regarde le chiffre des centièmes. Ici, c'est $6$ : on augmente donc le chiffre des dixièmes de $1$. Résultat : $4{,}4$.",
+          "answer": "4,4",
+          "topic": "arrondis"
+        },
+        {
+          "id": "1-q2",
+          "category": "Arrondir à l'unité",
+          "difficulty": 1,
+          "statement": "Quel est l'arrondi de $12{,}49$ à l'unité la plus proche ?",
+          "explanation": "On regarde le chiffre des dixièmes : $4$ est inférieur à $5$. On conserve donc $12$ comme partie entière.",
+          "answer": "12",
+          "topic": "arrondis"
+        },
+        {
+          "id": "1-q5",
+          "category": "Arrondis avec retenue",
+          "difficulty": 3,
+          "statement": "Arrondis $9{,}996$ au centième le plus proche.",
+          "explanation": "Le chiffre des millièmes est $6$, donc on augmente le chiffre des centièmes ($9$). La retenue se propage : $9{,}996$ s'arrondit à $10{,}00$ au centième.",
+          "answer": "10,00",
+          "topic": "arrondis"
+        }
+      ],
+      "topic": "arrondis"
+    }
+  ]
+}

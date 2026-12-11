@@ -1,0 +1,69 @@
+{
+  "quizzes": [
+    {
+      "id": "aires-20261211",
+      "topic": "aires",
+      "date": "2026-12-11",
+      "title": "Calculer une aire",
+      "questions": [
+        {
+          "id": "aires-20261211-q1",
+          "topic": "aires",
+          "category": "Calculer une aire",
+          "difficulty": 1,
+          "statement": "Un triangle rectangle a des côtés de l’angle droit de 8 cm et 5 cm. Calcule son aire en cm².",
+          "answer": "20",
+          "explanation": "A = 8 × 5 ÷ 2 = 20 cm².",
+          "acceptedAnswers": [
+            "20 cm²",
+            "20 cm2",
+            "20 cm^2"
+          ],
+          "figure": {
+            "src": "/figures/exercices/aire-triangle.svg",
+            "alt": "Triangle rectangle de base 8 cm et hauteur 5 cm.",
+            "caption": "Figure schématique, non à l’échelle."
+          }
+        },
+        {
+          "id": "aires-20261211-q2",
+          "topic": "aires",
+          "category": "Calculer une aire",
+          "difficulty": 2,
+          "statement": "Un rectangle de 12 cm sur 7 cm est privé d’un carré de côté 3 cm. Calcule l’aire restante en cm².",
+          "answer": "75",
+          "explanation": "A = 12 × 7 − 3 × 3 = 84 − 9 = 75 cm².",
+          "acceptedAnswers": [
+            "75 cm²",
+            "75 cm2",
+            "75 cm^2"
+          ],
+          "figure": {
+            "src": "/figures/exercices/aire-decoupee.svg",
+            "alt": "Rectangle 12 sur 7 avec carré de 3 cm retiré en haut à droite.",
+            "caption": "Figure schématique, non à l’échelle."
+          }
+        },
+        {
+          "id": "aires-20261211-q3",
+          "topic": "aires",
+          "category": "Calculer une aire",
+          "difficulty": 3,
+          "statement": "Une figure est composée d’un rectangle de 9 cm sur 6 cm et d’un triangle rectangle accolé, dont les côtés de l’angle droit mesurent 6 cm et 4 cm. Calcule l’aire totale en cm².",
+          "answer": "66",
+          "explanation": "A = 9 × 6 + 6 × 4 ÷ 2 = 54 + 12 = 66 cm².",
+          "acceptedAnswers": [
+            "66 cm²",
+            "66 cm2",
+            "66 cm^2"
+          ],
+          "figure": {
+            "src": "/figures/exercices/aire-composee.svg",
+            "alt": "Rectangle 9 sur 6 accolé à un triangle rectangle de côtés 6 et 4.",
+            "caption": "Figure schématique, non à l’échelle."
+          }
+        }
+      ]
+    }
+  ]
+}

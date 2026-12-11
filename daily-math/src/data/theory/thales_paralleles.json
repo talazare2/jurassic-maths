@@ -1,0 +1,26 @@
+{
+  "quizzes": [
+    {
+      "id": "thales-paralleles",
+      "date": "2026-12-11",
+      "title": "1. Droites parallèles et sécantes",
+      "topic": "thales-paralleles",
+      "questions": [
+        {
+          "id": "thales-paralleles-1",
+          "type": "explanation",
+          "category": "1. Droites parallèles et sécantes",
+          "difficulty": 0,
+          "statement": "## 1. Rappels : droites parallèles et sécantes\nDeux droites sont parallèles si elles ne se croisent jamais : elles gardent toujours le même\nécartement, comme les deux rails d'une voie ferrée. On écrit (d) // (d').\n\nUne droite est sécante à d'autres droites quand elle les traverse. Imagine une route (la\nsécante) qui coupe deux voies ferrées parallèles : elle les croise en deux points différents.\n\nCe que tu dois retenir :\n\nDeux droites parallèles ne se coupent jamais.\nUne sécante coupe chacune des parallèles en un point.\nDeux sécantes qui se croisent au point A forment une figure « en papillon » ou « en\ntriangle » quand on trace une parallèle à travers elles. C'est cette figure qui sert pour\nThalès.\n\nLa figure de départ. Place un point A. Trace deux droites qui partent de A : (AB) et (AC).\nTrace ensuite une droite (MN) parallèle à (BC), avec M sur (AB) et N sur (AC). On obtient\ndeux triangles : un petit triangle AMN et un grand triangle ABC. Le petit est une\nréduction du grand : même forme, taille différente.\n\n\n\n\n![ Élément | Dans le petit triangle | Dans le grand triangle ; Sommet commun | A | A ; Côté sur la 1re sécante | AM | AB ; Côté sur la 2e sécante | AN | AC ; Côté « parallèle » | MN | BC ](/figures/tables/thales-paralleles-1-table-10.svg)\n",
+          "answer": "",
+          "explanation": "",
+          "topic": "thales-paralleles",
+          "figure": {
+            "src": "/figures/thales-paralleles.svg",
+            "alt": "1. Droites parallèles et sécantes"
+          }
+        }
+      ]
+    }
+  ]
+}

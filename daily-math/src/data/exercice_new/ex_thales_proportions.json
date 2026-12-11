@@ -1,0 +1,39 @@
+{
+  "quizzes": [
+    {
+      "id": "thales-proportions-20261211",
+      "topic": "thales-proportions",
+      "date": "2026-12-11",
+      "title": "Proportions",
+      "questions": [
+        {
+          "id": "thales-proportions-20261211-q1",
+          "topic": "thales-proportions",
+          "category": "Proportions",
+          "difficulty": 1,
+          "statement": "3 cahiers coûtent 7,50 €. Le prix est proportionnel au nombre de cahiers. Combien coûtent 8 cahiers ? Donne le prix en euros.",
+          "answer": "20",
+          "explanation": "Un cahier coûte 7,50 ÷ 3 = 2,50 €. Donc 8 × 2,50 = 20 €."
+        },
+        {
+          "id": "thales-proportions-20261211-q2",
+          "topic": "thales-proportions",
+          "category": "Proportions",
+          "difficulty": 2,
+          "statement": "Trouve $x$ tel que $\\frac{x}{15}=\\frac{4}{6}$.",
+          "answer": "10",
+          "explanation": "6x = 15 × 4 = 60, donc x = 60 ÷ 6 = 10."
+        },
+        {
+          "id": "thales-proportions-20261211-q3",
+          "topic": "thales-proportions",
+          "category": "Proportions",
+          "difficulty": 2,
+          "statement": "Sur un plan, 4 cm représentent 10 m. Les longueurs sont proportionnelles. Quelle longueur réelle, en mètres, correspond à 7 cm sur le plan ?",
+          "answer": "17.5",
+          "explanation": "Le coefficient est 10 ÷ 4 = 2,5 m par cm. Donc 7 × 2,5 = 17,5 m."
+        }
+      ]
+    }
+  ]
+}

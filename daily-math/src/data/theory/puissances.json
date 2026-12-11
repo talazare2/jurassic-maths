@@ -1,0 +1,52 @@
+{
+  "quizzes": [
+    {
+      "id": "puissances",
+      "date": "2026-12-11",
+      "title": "Puissances",
+      "topic": "puissances",
+      "questions": [
+        {
+          "id": "puissances-1",
+          "type": "explanation",
+          "category": "Puissances",
+          "difficulty": 0,
+          "statement": "## 4. Les puissances : définition, exposant positif et négatif\nUne puissance est une façon courte d'écrire une multiplication répétée du même nombre.\nDans aⁿ, a est la base et n est l'exposant.\n\nExposant positif. Pour un entier n ≥ 1, aⁿ est le produit de n facteurs égaux à a :\n\n\n$$\na^n = \\underbrace{a \\times a \\times \\cdots \\times a}_{n \\text{ facteurs}}\n$$\n\n\n\n\n\n\n![ Écriture | Se lit | Calcul | Résultat ; 2³ | 2 puissance 3 (ou 2 au cube) | 2×2×2 | 8 ; 5² | 5 puissance 2 (ou 5 au carré) | 5×5 | 25 ; (−3)² | moins 3 au carré | (−3) × (−3) | 9 ; (−2)³ | moins 2 au cube | (−2) × (−2) × (−2) | −8 ; 7¹ | 7 puissance 1 | 7 | 7 ](/figures/tables/puissances-1-table-4.svg)\n\n\n\n\nCas particuliers. a¹ = a et a⁰ = 1 (pour a ≠ 0).\n\nAttention aux signes. Un exposant pair donne un résultat positif : (−3)² = 9. Un exposant\nimpair garde le signe de la base négative : (−2)³ = −8.\n\n\n\nAttention aux parenthèses. (−3)² = 9, mais −3² = −(3 × 3) = −9. Sans parenthèses,\nl'exposant ne s'applique qu'au 3.\n\nExposant négatif. Pour a ≠ 0 et n entier positif, a⁻ⁿ est l'inverse de aⁿ :\n\n\n$$\na^{-n} = \\frac{1}{a^n}\n$$\n\n\n\nExemples. 2⁻³ = 1/2³ = 1/8. Et 10⁻² = 1/10² = 1/100 = 0,01.\n\nPourquoi ? Regarde la suite : 2³ = 8, 2² = 4, 2¹ = 2, 2⁰ = 1. À chaque pas on divise par 2. Pour\ncontinuer : 2⁻¹ = 1/2, 2⁻² = 1/4, 2⁻³ = 1/8.",
+          "answer": "",
+          "explanation": "",
+          "topic": "puissances"
+        },
+        {
+          "id": "puissances-2",
+          "type": "explanation",
+          "category": "Puissances",
+          "difficulty": 0,
+          "statement": "## 5. Les règles de calcul sur les puissances\nDans tout ce qui suit, a et b sont des nombres non nuls, m et n des entiers relatifs.\n\n\n\n\n![ Règle | Formule | Exemple ; Produit, même base | aᵐ × aⁿ = aᵐ⁺ⁿ | 3² × 3⁴ = 3⁶ ; Quotient, même base | aᵐ ÷ aⁿ = aᵐ⁻ⁿ | 5⁷ ÷ 5⁴ = 5³ ; Puissance d'une puissance | (aᵐ)ⁿ = aᵐˣⁿ | (2³)² = 2⁶ ; Produit, même exposant | aⁿ × bⁿ = (a × b)ⁿ | 2³ × 5³ = 10³ ; Quotient, même exposant | aⁿ ÷ bⁿ = (a ÷ b)ⁿ | 6² ÷ 3² = 2² ](/figures/tables/puissances-2-table-5.svg)\n\n\n\n\nComprendre la règle du produit. 3² × 3⁴ = (3 × 3) × (3 × 3 × 3 × 3) = 3 × 3 × 3 × 3 × 3 × 3 = 3⁶.\nOn a 2 + 4 = 6 facteurs : les exposants s'additionnent.\n\nComprendre la règle du quotient. 5⁷ ÷ 5⁴ s'écrit (5 × 5 × 5 × 5 × 5 × 5 × 5)/(5 × 5 × 5 × 5). On\nsimplifie 4 facteurs en haut et en bas : il reste 5 × 5 × 5 = 5³. Les exposants se soustraient :\n7 − 4 = 3.\n\nComprendre la puissance d'une puissance. (2³)² = 2³ × 2³ = 2⁶. On multiplie les exposants\n: 3 × 2 = 6.\n\nExemple complet. Calculer 2⁵ × 2⁻² ÷ 2⁴.\n\n1. Produit : 2⁵ × 2⁻² = 2⁵⁺⁽⁻²⁾ = 2³.\n2. Quotient : 2³ ÷ 2⁴ = 2³⁻⁴ = 2⁻¹.\n3. Résultat : 2⁻¹ = 1/2.\n\nAttention. Ces règles ne marchent pas pour une somme : 2³ + 2² = 8 + 4 = 12, ce n'est ni 2⁵\nni 2⁶. Pour une somme, on calcule chaque puissance séparément.",
+          "answer": "",
+          "explanation": "",
+          "topic": "puissances"
+        },
+        {
+          "id": "puissances-3",
+          "type": "explanation",
+          "category": "Puissances",
+          "difficulty": 0,
+          "statement": "## 6. Puissances de 10 et notation scientifique\nLes puissances de 10. Pour 10ⁿ avec n positif, on écrit un 1 suivi de n zéros. Pour 10⁻ⁿ, on\nécrit n chiffres après la virgule, le dernier étant 1.\n\n\n\n\n![ Puissance | Écriture décimale | Nom ; 10³ | 1 000 | mille ; 10² | 100 | cent ; 10¹ | 10 | dix ; 10⁰ | 1 | un ; 10⁻¹ | 0,1 | un dixième ; 10⁻² | 0,01 | un centième ; 10⁻³ | 0,001 | un millième ](/figures/tables/puissances-3-table-6.svg)\n\n\n\n\nMultiplier par une puissance de 10. Multiplier par 10ⁿ décale la virgule de n rangs vers la\ndroite. Multiplier par 10⁻ⁿ la décale de n rangs vers la gauche.\n\nExemples. 4,7 × 10³ = 4 700. Et 52 × 10⁻² = 0,52.\n\nLa notation scientifique. Un nombre est en notation scientifique quand il s'écrit :\n\n\n$$\na \\times 10^n \\qquad \\text{avec } 1 \\leq a < 10 \\text{ et } n \\text{ entier relatif}\n$$\n\n\n\nCette écriture sert à noter les très grands et les très petits nombres.\n\nMéthode. Pour écrire 45 000 en notation scientifique :\n\n1. On place la virgule après le premier chiffre non nul : 4,5.\n2. On compte de combien de rangs on l'a décalée : 4 rangs vers la gauche.\n3. On écrit 45 000 = 4,5 × 10⁴.\n\nPour un petit nombre, on décale vers la droite et l'exposant est négatif. Ainsi 0,0032 = 3,2\n× 10⁻³.\n\nExemples dans la vie réelle.\n\n\n\n\n![ Mesure | Valeur | Notation scientifique ; Distance Terre-Soleil | environ 150 000 000 km | 1,5 × 10⁸ km ; Épaisseur d'un cheveu | environ 0,00007 m | 7 × 10⁻⁵ m ](/figures/tables/puissances-3-table-7.svg)\n\n\n\n\n\n\n\n![ Mesure | Valeur | Notation scientifique ; Habitants de la Terre | environ 8 000 000 000 | 8 × 10⁹ ](/figures/tables/puissances-3-table-8.svg)\n",
+          "answer": "",
+          "explanation": "",
+          "topic": "puissances"
+        },
+        {
+          "id": "puissances-4",
+          "type": "explanation",
+          "category": "Puissances",
+          "difficulty": 0,
+          "statement": "## 7. Erreurs fréquentes\n\n\n\n![ Erreur | Ce qu'il faut faire ; 2³ = 6 | 2³ = 2 × 2 × 2 = 8. L'exposant n'est pas un facteur. ; 2³ × 2⁴ = 2¹² | On additionne les exposants : 2³ × 2⁴ = 2⁷. ; −3² = 9 | Sans parenthèses, −3² = −(3 × 3) = −9. ; 10⁻² = −100 | 10⁻² = 1/100 = 0,01. Un exposant négatif ne rend pas le nombre négatif. ; 23 × 10⁴ est en notation scientifique | Non : il faut 1 ≤ a < 10. On écrit 2,3 × 10⁵. ](/figures/tables/puissances-4-table-9.svg)\n",
+          "answer": "",
+          "explanation": "",
+          "topic": "puissances"
+        }
+      ]
+    }
+  ]
+}

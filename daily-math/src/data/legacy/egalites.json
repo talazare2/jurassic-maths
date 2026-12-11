@@ -1,0 +1,53 @@
+{
+  "quizzes": [
+    {
+      "id": "egalites",
+      "date": "2026-12-06",
+      "title": "Comprendre une égalité",
+      "questions": [
+        {
+          "id": "methode-16",
+          "type": "explanation",
+          "category": "Comprendre une égalité",
+          "difficulty": 0,
+          "statement": "## Comprendre une égalité\n\nUne égalité fonctionne comme une balance en équilibre. Les deux membres, situés à gauche et à droite du signe $=$, ont la même valeur.\n\n### 1. Identifie les éléments de l'équation\n\n- Repère les deux membres de l'égalité.\n\n- Souligne les nombres connus.\n\n- Entoure l'inconnue (la lettre dont on cherche la valeur).\n\nPar exemple, dans $3x+5=20$, le membre de gauche est $3x+5$, celui de droite est $20$ et l'inconnue est $x$.\n\n### 2. Transforme l'égalité\n\nPour conserver l'équilibre, effectue la même opération sur les deux membres.\n\n**Les quatre règles à connaître :**\n\n- **Addition :** ajoute le même nombre aux deux membres.\n\n$$A=B\\quad\\Rightarrow\\quad A+3=B+3$$\n\n- **Soustraction :** soustrais le même nombre aux deux membres.\n\n$$A=B\\quad\\Rightarrow\\quad A-3=B-3$$\n\n- **Multiplication :** multiplie les deux membres par le même nombre non nul.\n\n$$A=B\\quad\\Rightarrow\\quad 2A=2B$$\n\n- **Division :** divise les deux membres par le même nombre non nul.\n\n$$A=B\\quad\\Rightarrow\\quad \\frac{A}{2}=\\frac{B}{2}$$\n\n### 3. Vérifie une solution\n\nPour vérifier si une valeur est solution d'une équation, remplace l'inconnue par cette valeur et calcule séparément les deux membres.\n\n**Exemple :** vérifions si $x=5$ est solution de $3x+5=20$.\n\nMembre de gauche : $3\\times5+5=15+5=20$.\n\nMembre de droite : $20$.\n\nLes deux membres sont égaux : $x=5$ est bien une solution.\n\n### Attention aux erreurs fréquentes !\n\n- N'effectue jamais une opération sur un seul membre de l'égalité.\n\n- Ne divise jamais par zéro.\n\n- Ne multiplie pas les deux membres par zéro, car tu risques de modifier l'ensemble des solutions.\n\n- Le signe $=$ signifie que les deux membres ont la même valeur.",
+          "answer": "",
+          "explanation": "",
+          "figure": {
+            "src": "/figures/methode-16.svg",
+            "alt": "Deux balances équilibrées : A = B puis A + 3 = B + 3.",
+            "caption": "La même opération dans les deux membres."
+          },
+          "topic": "egalites"
+        },
+        {
+          "id": "dec-q12",
+          "category": "Comprendre une égalité",
+          "difficulty": 2,
+          "statement": "On considère $3(x+2)=2x+11$. Le nombre 5 est-il une solution ? Réponds par oui ou non.",
+          "answer": "oui",
+          "explanation": "Membre de gauche : $3(5+2)=3\\times7=21$.\n\nMembre de droite : $2\\times5+11=21$.\n\nLes deux membres sont égaux : 5 est une solution.",
+          "acceptedAnswers": [
+            "vrai"
+          ],
+          "topic": "egalites"
+        },
+        {
+          "id": "dec-q13",
+          "category": "Comprendre une égalité",
+          "difficulty": 1,
+          "statement": "On donne $4x-7=13$. Ajoute 7 aux deux membres, puis réduis chaque membre. Écris l’égalité obtenue.",
+          "answer": "4x=20",
+          "explanation": "$$4x-7+7=13+7$$\n\n$$4x=20$$",
+          "acceptedAnswers": [
+            "4*x=20",
+            "20=4x",
+            "20=4*x"
+          ],
+          "topic": "egalites"
+        }
+      ],
+      "topic": "egalites"
+    }
+  ]
+}

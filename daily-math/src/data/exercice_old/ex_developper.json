@@ -1,0 +1,84 @@
+{
+  "quizzes": [
+    {
+      "id": "archive-developper",
+      "title": "Développer une expression — anciens exercices",
+      "date": "",
+      "questions": [
+        {
+          "id": "3-q9",
+          "category": "Ouvrir des parenthèses",
+          "difficulty": 1,
+          "statement": "Développe et réduis : $-(2x-7)$.",
+          "answer": "-2x+7",
+          "explanation": "$-(2x-7)=-2x+7$.",
+          "acceptedAnswers": [
+            "-2*x+7",
+            "7-2*x",
+            "7-2x"
+          ],
+          "topic": "developper"
+        },
+        {
+          "id": "3-q12",
+          "category": "Ouvrir des parenthèses",
+          "difficulty": 2,
+          "statement": "Développe et réduis : $2(x+3)+x$.",
+          "answer": "3x+6",
+          "explanation": "$2x+6+x=3x+6$.",
+          "acceptedAnswers": [
+            "6+3x",
+            "3*x+6",
+            "6+3*x"
+          ],
+          "topic": "developper"
+        },
+        {
+          "id": "4-dec-q9",
+          "category": "Ouvrir des parenthèses",
+          "difficulty": 2,
+          "statement": "Développe et réduis : $A=(5x-3)-(2x+7)+(x-4)$.",
+          "answer": "4x-14",
+          "explanation": "$$A=5x-3-2x-7+x-4$$\n\n$$A=(5x-2x+x)+(-3-7-4)$$\n\n$$A=4x-14$$",
+          "acceptedAnswers": [
+            "A=4x-14",
+            "-14+4x",
+            "4*x-14"
+          ],
+          "topic": "developper"
+        },
+        {
+          "id": "4-dec-q10",
+          "category": "Ouvrir des parenthèses",
+          "difficulty": 2,
+          "statement": "Développe et réduis : $B=3(2x-5)-2(x+4)$.",
+          "answer": "4x-23",
+          "explanation": "On multiplie chaque terme entre parenthèses par le facteur correspondant.\n\n$$B=6x-15-2x-8$$\n\n$$B=(6x-2x)+(-15-8)$$\n\n$$B=4x-23$$",
+          "acceptedAnswers": [
+            "B=4x-23",
+            "-23+4x",
+            "4*x-23"
+          ],
+          "topic": "developper"
+        },
+        {
+          "id": "4-dec-q11",
+          "category": "Ouvrir des parenthèses",
+          "difficulty": 3,
+          "statement": "Développe et réduis : $C=2x(3x+4)-x(2x-5)$.\n\n*Pour saisir une puissance dans ta réponse, utilise le symbole `^`. Par exemple, pour répondre $x^2$, écris `x^2`.*",
+          "answer": "4x^2+13x",
+          "explanation": "On distribue $2x$ et $-x$ à chaque terme.\n\n$$C=6x^2+8x-2x^2+5x$$\n\n$$C=(6x^2-2x^2)+(8x+5x)$$\n\n$$C=4x^2+13x$$\n\nAttention : $x\\times x=x^2$, alors que $x+x=2x$.",
+          "acceptedAnswers": [
+            "C=4x^2+13x",
+            "4x²+13x",
+            "13x+4x^2",
+            "13x+4x²",
+            "4*x^2+13*x"
+          ],
+          "topic": "developper"
+        }
+      ],
+      "topic": "developper"
+    }
+  ]
+}

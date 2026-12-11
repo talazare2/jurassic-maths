@@ -1,0 +1,115 @@
+{
+  "quizzes": [
+    {
+      "id": "archive-reduire",
+      "title": "Réduire une expression — anciens exercices",
+      "date": "",
+      "questions": [
+        {
+          "id": "3-q1",
+          "category": "Réduire une expression",
+          "difficulty": 1,
+          "statement": "Réduis : $3x+5x$.",
+          "answer": "8x",
+          "explanation": "$3x+5x=(3+5)x=8x$.",
+          "acceptedAnswers": [
+            "8*x"
+          ],
+          "topic": "reduire"
+        },
+        {
+          "id": "3-q4",
+          "category": "Réduire une expression",
+          "difficulty": 2,
+          "statement": "Réduis : $5AB+2BC-3AB+BC$.",
+          "answer": "2AB+3BC",
+          "explanation": "$(5AB-3AB)+(2BC+BC)=2AB+3BC$.",
+          "acceptedAnswers": [
+            "2*AB+3*BC",
+            "2*AB+3*CB",
+            "2*BA+3*BC",
+            "2*BA+3*CB",
+            "2AB+3CB",
+            "2BA+3BC",
+            "2BA+3CB",
+            "3*BC+2*AB",
+            "3*BC+2*BA",
+            "3*CB+2*AB",
+            "3*CB+2*BA",
+            "3BC+2AB",
+            "3BC+2BA",
+            "3CB+2AB",
+            "3CB+2BA"
+          ],
+          "topic": "reduire"
+        },
+        {
+          "id": "3-q5",
+          "category": "Réduire une expression",
+          "difficulty": 2,
+          "statement": "Réduis : $6x^2+3x-2x^2$.",
+          "answer": "4x^2+3x",
+          "explanation": "$6x^2-2x^2=4x^2$, donc $4x^2+3x$.",
+          "acceptedAnswers": [
+            "4x²+3x",
+            "3x+4x²",
+            "3x+4x^2",
+            "4*x^2+3*x",
+            "3*x+4*x^2",
+            "4*x²+3*x",
+            "3*x+4*x²"
+          ],
+          "topic": "reduire"
+        },
+        {
+          "id": "4-dec-q6",
+          "category": "Réduire une expression",
+          "difficulty": 1,
+          "statement": "Réduis : $7x-3+2x+8-4x$.",
+          "answer": "5x+5",
+          "explanation": "$$ (7x+2x-4x)+(-3+8)=5x+5 $$",
+          "acceptedAnswers": [
+            "5+5x",
+            "5*x+5",
+            "5+5*x"
+          ],
+          "topic": "reduire"
+        },
+        {
+          "id": "4-dec-q7",
+          "category": "Réduire une expression",
+          "difficulty": 2,
+          "statement": "Réduis : $8x^2-3x+5-2x^2+7x-9$.\n\n*Pour saisir une puissance dans ta réponse, utilise le symbole `^`. Par exemple, pour répondre $x^2$, écris `x^2`.*",
+          "answer": "6x^2+4x-4",
+          "explanation": "On distingue trois familles : les termes en $x^2$, les termes en $x$ et les nombres.\n\n$$(8x^2-2x^2)+(-3x+7x)+(5-9)$$\n\n$$=6x^2+4x-4$$",
+          "acceptedAnswers": [
+            "6x²+4x-4",
+            "4x+6x^2-4",
+            "6*x^2+4*x-4"
+          ],
+          "topic": "reduire"
+        },
+        {
+          "id": "4-dec-q8",
+          "category": "Réduire une expression",
+          "difficulty": 2,
+          "statement": "Réduis : $4AB+3BC-2BA+5CB-BC$.",
+          "answer": "2AB+7BC",
+          "explanation": "En géométrie, $AB=BA$ et $BC=CB$.\n\n$$(4AB-2AB)+(3BC+5BC-BC)$$\n\n$$=2AB+7BC$$",
+          "acceptedAnswers": [
+            "2AB+7BC",
+            "7BC+2AB",
+            "2AB+7CB",
+            "7CB+2AB",
+            "2BA+7BC",
+            "7BC+2BA",
+            "2BA+7CB",
+            "7CB+2BA"
+          ],
+          "topic": "reduire"
+        }
+      ],
+      "topic": "reduire"
+    }
+  ]
+}

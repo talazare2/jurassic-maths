@@ -1,0 +1,26 @@
+{
+  "quizzes": [
+    {
+      "id": "thales-proportions",
+      "date": "2026-12-11",
+      "title": "2. Les proportions",
+      "topic": "thales-proportions",
+      "questions": [
+        {
+          "id": "thales-proportions-1",
+          "type": "explanation",
+          "category": "2. Les proportions",
+          "difficulty": 0,
+          "statement": "## 2. Les proportions\nDeux suites de nombres sont proportionnelles quand on passe de l'une à l'autre en\nmultipliant (ou en divisant) toujours par le même nombre, appelé coefficient de\nproportionnalité.\n\nExemple. 1 baguette coûte 1,20 €. Combien coûtent 2, 3 et 5 baguettes ?\n\n\n\n\n\n![ Nombre de baguettes | 1 | 2 | 3 | 5 ; Prix (€) | 1,20 | 2,40 | 3,60 | 6,00 ](/figures/tables/thales-proportions-1-table-11.svg)\n\n\n\n\nOn passe de la ligne du haut à la ligne du bas en multipliant par 1,20. Le coefficient est 1,20.\n\nComment reconnaître une proportion avec des quotients. Si les nombres sont\nproportionnels, tous les quotients (les fractions) sont égaux :\n\n\n$$\n\\frac{2,40}{2} = \\frac{3,60}{3} = \\frac{6,00}{5} = 1,20\n$$\n\n\n\nL'égalité des quotients et le produit en croix. Quand on a une égalité de deux fractions,\non peut calculer un nombre inconnu :\n\n\n\n$$\n\\frac{a}{b} = \\frac{c}{d} \\quad \\Rightarrow \\quad a \\times d = b \\times c\n$$\n\n\n\nExemple. On cherche x tel que x/6 = 4/8.\n\n1. On écrit le produit en croix : x × 8 = 6 × 4.\n2. On calcule : 8x = 24.\n3. On divise par 8 : x = 24 ÷ 8 = 3.\n\nPourquoi c'est utile ici ? Dans une réduction, toutes les longueurs sont multipliées par le\nmême coefficient. Les longueurs du petit triangle et celles du grand triangle sont donc\nproportionnelles. C'est exactement ce que dit Thalès.",
+          "answer": "",
+          "explanation": "",
+          "topic": "thales-proportions",
+          "figure": {
+            "src": "/figures/thales-proportions.svg",
+            "alt": "2. Les proportions"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "quizzes": [
+    {
+      "id": "fractions-20261211",
+      "topic": "fractions",
+      "date": "2026-12-11",
+      "title": "Fractions",
+      "questions": [
+        {
+          "id": "fractions-20261211-q1",
+          "topic": "fractions",
+          "category": "Fractions",
+          "difficulty": 1,
+          "statement": "Simplifie $\\frac{42}{56}$ et donne la fraction irréductible (a/b).",
+          "answer": "3/4",
+          "explanation": "42 et 56 sont divisibles par 14 : 42/56 = 3/4."
+        },
+        {
+          "id": "fractions-20261211-q2",
+          "topic": "fractions",
+          "category": "Fractions",
+          "difficulty": 1,
+          "statement": "Compare $\\frac{5}{6}$ et $\\frac{7}{9}$. Écris uniquement <, > ou =.",
+          "answer": ">",
+          "explanation": "5/6 = 15/18 et 7/9 = 14/18. Donc 5/6 > 7/9."
+        },
+        {
+          "id": "fractions-20261211-q3",
+          "topic": "fractions",
+          "category": "Fractions",
+          "difficulty": 2,
+          "statement": "Calcule $\\frac{2}{5}+\\frac{3}{8}$. Donne la fraction irréductible (a/b).",
+          "answer": "31/40",
+          "explanation": "2/5 + 3/8 = 16/40 + 15/40 = 31/40."
+        },
+        {
+          "id": "fractions-20261211-q4",
+          "topic": "fractions",
+          "category": "Fractions",
+          "difficulty": 2,
+          "statement": "Calcule $\\frac{7}{10}-\\frac{1}{6}$. Donne la fraction irréductible (a/b).",
+          "answer": "8/15",
+          "explanation": "21/30 − 5/30 = 16/30 = 8/15."
+        },
+        {
+          "id": "fractions-20261211-q5",
+          "topic": "fractions",
+          "category": "Fractions",
+          "difficulty": 2,
+          "statement": "Calcule $\\frac{8}{15}\\times\\frac{9}{14}$. Donne la fraction irréductible (a/b).",
+          "answer": "12/35",
+          "explanation": "8 × 9 / (15 × 14) = 72/210 = 12/35."
+        },
+        {
+          "id": "fractions-20261211-q6",
+          "topic": "fractions",
+          "category": "Fractions",
+          "difficulty": 3,
+          "statement": "Calcule $\\frac{1}{4}+\\frac{3}{5}\\div\\frac{6}{7}$. Donne la fraction irréductible (a/b).",
+          "answer": "19/20",
+          "explanation": "On commence par la division : 3/5 × 7/6 = 7/10. Puis 1/4 + 7/10 = 5/20 + 14/20 = 19/20."
+        }
+      ]
+    }
+  ]
+}

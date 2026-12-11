@@ -1,0 +1,27 @@
+{
+  "quizzes": [
+    {
+      "id": "aires",
+      "date": "2026-12-06",
+      "title": "Calculer une aire",
+      "questions": [
+        {
+          "id": "methode-34",
+          "type": "explanation",
+          "category": "Calculer une aire",
+          "difficulty": 0,
+          "statement": "## Calculer une aire\n\nL'aire représente la mesure de la surface occupée par une figure. Pour calculer l'aire d'une figure complexe, on peut la décomposer ou la compléter pour obtenir des figures simples dont on sait calculer l'aire.\n\n### 1. Analyse la figure\n\n- Reproduis la figure dans ton carnet.\n\n- Identifie précisément la surface dont tu dois calculer l'aire.\n\n- Repère les longueurs connues et les longueurs manquantes.\n\nSi la figure est simple et que toutes les longueurs nécessaires sont connues, calcule directement son aire.\n\n### 2. Décompose ou complète la figure si nécessaire\n\nSi la figure est complexe et que tu ne connais pas directement sa formule d'aire :\n\n- Décompose ou complète la figure pour obtenir des carrés ou des rectangles.\n\n- Trace les lignes de séparation ou de construction en pointillés.\n\n- Numérote les différentes parties : 1, 2, 3…\n\n- Calcule les longueurs manquantes si nécessaire.\n\nTu peux également compléter la figure pour former un grand rectangle, puis soustraire l'aire des parties ajoutées.\n\n### 3. Choisis les formules adaptées\n\n**Les formules à connaître :**\n\n- **Carré :** côté × côté.\n\n$$A=c^2$$\n\n- **Rectangle :** longueur × largeur.\n\n$$A=L\\times l$$\n\n**Cas du triangle rectangle :** un triangle rectangle représente la moitié d'un rectangle dont les dimensions correspondent aux longueurs des deux côtés de l'angle droit. Pour calculer son aire, complète le triangle pour former un rectangle, calcule l'aire du rectangle, puis divise le résultat par deux.\n\n### 4. Calcule l'aire de chaque partie\n\n**Exemple :** un rectangle de 6 cm sur 4 cm est prolongé par un triangle rectangle dont les côtés de l'angle droit mesurent 3 cm et 4 cm.\n\n**J'écris :** La figure est composée de deux parties : un rectangle (1) et un triangle rectangle (2).\n\n**Partie 1 — Aire du rectangle :**\n\n$$A_1=6\\times4=24\\ \\mathrm{cm}^2$$\n\n**Partie 2 — Aire du triangle rectangle :**\n\nJe complète le triangle rectangle pour former un rectangle de dimensions 3 cm et 4 cm.\n\nJe calcule l'aire de ce rectangle :\n\n$$3\\times4=12\\ \\mathrm{cm}^2$$\n\nLe triangle représente la moitié de ce rectangle. Je divise donc son aire par deux :\n\n$$A_2=12\\div2=6\\ \\mathrm{cm}^2$$\n\n### 5. Calcule l'aire totale\n\nSelon la figure, additionne ou soustrais les aires des différentes parties. Si la surface recherchée représente une fraction d'une autre surface, adapte le calcul en conséquence.\n\nDans notre exemple, on additionne les deux aires :\n\n$$A=A_1+A_2$$\n\n$$A=24+6$$\n\n$$\\boxed{A=30\\ \\mathrm{cm}^2}$$\n\n**Je conclus :** L'aire totale de la figure est égale à 30 cm².\n\n### Attention aux erreurs fréquentes !\n\n- Ne confonds pas l'aire (la mesure de la surface) et le périmètre (la longueur du contour).\n\n- Utilise la même unité pour toutes les longueurs avant de calculer.\n\n- Vérifie que tu calcules bien l'aire de la surface demandée.\n\n- N'oublie pas de diviser par deux l'aire du rectangle construit pour obtenir l'aire du triangle rectangle.\n\n- Ne compte aucune surface deux fois.\n\n- N'oublie pas les unités d'aire : $\\mathrm{mm}^2$, $\\mathrm{cm}^2$, $\\mathrm{m}^2$…",
+          "explanation": "",
+          "figure": {
+            "src": "/figures/methode-34.svg",
+            "alt": "Rectangle 6 × 4 cm et triangle rectangle 3 × 4 cm, complété en pointillés pour former un rectangle.",
+            "caption": "Le triangle représente la moitié du rectangle complété : 12 ÷ 2 = 6 cm²."
+          },
+          "answer": "",
+          "topic": "aires"
+        }
+      ],
+      "topic": "aires"
+    }
+  ]
+}

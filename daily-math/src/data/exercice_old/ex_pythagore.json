@@ -1,0 +1,156 @@
+{
+  "quizzes": [
+    {
+      "id": "archive-pythagore",
+      "title": "Théorème de Pythagore — anciens exercices",
+      "date": "",
+      "questions": [
+        {
+          "id": "3-q36",
+          "category": "Théorème de Pythagore",
+          "difficulty": 1,
+          "statement": "ABC est rectangle en A. AB = 6 cm et AC = 8 cm. Calcule BC.\n\nDonne le résultat en cm.",
+          "answer": "10",
+          "explanation": "$BC^2=6^2+8^2=100 ; BC=\\sqrt{100}=10$ cm.",
+          "acceptedAnswers": [
+            "10 cm"
+          ],
+          "topic": "pythagore"
+        },
+        {
+          "id": "3-q39",
+          "category": "Théorème de Pythagore",
+          "difficulty": 2,
+          "statement": "JKL est rectangle en K. JL = 11 m et KL = 6 m. Calcule JK.\n\nDonne le résultat en mètres, au centimètre près (deux décimales).",
+          "answer": "9,22",
+          "explanation": "$$JK^2=11^2-6^2=121-36=85$$\n\n$$JK=\\sqrt{85}\\approx9,22\\ \\mathrm{m}$$",
+          "acceptedAnswers": [
+            "9.22",
+            "9,22 m",
+            "9.22 m"
+          ],
+          "topic": "pythagore"
+        },
+        {
+          "id": "3-q41",
+          "category": "Théorème de Pythagore",
+          "difficulty": 2,
+          "statement": "Une échelle de 5 m est posée contre un mur vertical. Son pied est à 3 m du mur, sur un sol horizontal. À quelle hauteur arrive-t-elle ? Donne le résultat en m.",
+          "answer": "4",
+          "explanation": "$h^2=5^2-3^2=16$, donc $h=\\sqrt{16}=4$ m.",
+          "acceptedAnswers": [
+            "4 m"
+          ],
+          "topic": "pythagore"
+        },
+        {
+          "id": "4-dec-q17",
+          "category": "Théorème de Pythagore",
+          "difficulty": 2,
+          "statement": "Le triangle MNP est rectangle en N. On donne $MN=9$ cm et $NP=12$ cm. Calcule $MP$ en cm.\n\nRespecte la méthode de rédaction du cours. Reproduis le triangle dans ton carnet, indique les longueurs connues, marque l’angle droit et identifie l’hypoténuse.",
+          "answer": "15",
+          "explanation": "On sait que MNP est rectangle en N. Les côtés de l’angle droit sont [MN] et [NP]. L’hypoténuse est [MP].\n\nD’après le théorème de Pythagore :\n\n$$MP^2=MN^2+NP^2$$\n\n$$MP=\\sqrt{9^2+12^2}$$\n\n$$MP=\\sqrt{81+144}=\\sqrt{225}$$\n\n$$MP=15\\text{ cm}$$\n\nLa longueur du segment [MP] est égale à 15 cm.",
+          "acceptedAnswers": [
+            "15 cm",
+            "MP=15"
+          ],
+          "figure": {
+            "src": "/figures/dec-q17.svg",
+            "alt": "Triangle MNP rectangle en N, MN = 9 cm, NP = 12 cm, MP inconnue.",
+            "caption": "Figure schématique."
+          },
+          "topic": "pythagore"
+        },
+        {
+          "id": "4-dec-q18",
+          "category": "Théorème de Pythagore",
+          "difficulty": 2,
+          "statement": "Le triangle RST est rectangle en S. On donne $RT=17$ cm et $RS=8$ cm. Calcule $ST$ en cm.\n\nRespecte la méthode de rédaction du cours. Reproduis le triangle dans ton carnet, indique les longueurs connues, marque l’angle droit et identifie l’hypoténuse.",
+          "answer": "15",
+          "explanation": "On sait que RST est rectangle en S. Les côtés de l’angle droit sont [RS] et [ST]. L’hypoténuse est [RT].\n\nD’après le théorème de Pythagore :\n\n$$RT^2=RS^2+ST^2$$\n\n$$ST^2=RT^2-RS^2$$\n\n$$ST=\\sqrt{17^2-8^2}$$\n\n$$ST=\\sqrt{289-64}=\\sqrt{225}$$\n\n$$ST=15\\text{ cm}$$\n\nLa longueur du segment [ST] est égale à 15 cm.",
+          "acceptedAnswers": [
+            "15 cm",
+            "ST=15"
+          ],
+          "figure": {
+            "src": "/figures/dec-q18.svg",
+            "alt": "Triangle RST rectangle en S, RS = 8 cm, RT = 17 cm, ST inconnue.",
+            "caption": "Figure schématique."
+          },
+          "topic": "pythagore"
+        },
+        {
+          "id": "4-dec-q19",
+          "category": "Théorème de Pythagore",
+          "difficulty": 3,
+          "statement": "Un terrain rectangulaire ABCD mesure 12 m de longueur et 7 m de largeur ($AB=12$ m et $BC=7$ m). Une personne traverse le terrain en suivant la diagonale [AC]. Calcule $AC$ en mètres, au centimètre près.\n\nRespecte la méthode de rédaction du cours. Reproduis le triangle dans ton carnet, indique les longueurs connues, marque l’angle droit et identifie l’hypoténuse.",
+          "answer": "13,89",
+          "explanation": "ABCD est un rectangle, donc ABC est rectangle en B. Les côtés de l’angle droit sont [AB] et [BC]. L’hypoténuse est [AC].\n\nD’après le théorème de Pythagore :\n\n$$AC^2=AB^2+BC^2$$\n\n$$AC=\\sqrt{12^2+7^2}$$\n\n$$AC=\\sqrt{144+49}=\\sqrt{193}$$\n\n$$AC\\approx13{,}892443$$\n\nAu centième de mètre : $AC\\approx13{,}89\\text{ m}$.",
+          "acceptedAnswers": [
+            "13.89",
+            "13,89 m",
+            "13.89 m"
+          ],
+          "figure": {
+            "src": "/figures/dec-q19.svg",
+            "alt": "Rectangle ABCD, AB = 12 m, BC = 7 m, diagonale AC inconnue.",
+            "caption": "Figure schématique."
+          },
+          "topic": "pythagore"
+        },
+        {
+          "id": "4-q41",
+          "category": "Théorème de Pythagore",
+          "difficulty": 2,
+          "statement": "Une échelle de 5 m est posée contre un mur vertical. Son pied est à 3 m du mur, sur un sol horizontal. À quelle hauteur arrive-t-elle ? Donne le résultat en m.",
+          "answer": "4",
+          "explanation": "$h^2=5^2-3^2=16$, donc $h=\\sqrt{16}=4$ m.",
+          "acceptedAnswers": [
+            "4 m"
+          ],
+          "topic": "pythagore"
+        },
+        {
+          "id": "2-q4",
+          "category": "Pythagore — vocabulaire",
+          "difficulty": 2,
+          "statement": "Dans un triangle KLM rectangle en K, \non connaît les longueurs des deux côtés de l'angle droit : KL et KM.\nComment peut-on calculer la longueur du côté LM ?\n\n**Choisis la bonne réponse :**\n\n**A.** $LM = KL + KM$\n**B.** $LM = \\sqrt{KL^2 + KM^2}$\n**C.** $LM = \\sqrt{KL + KM}$\n**D.** $LM = \\sqrt{KL^2 - KM^2}$",
+          "answer": "B",
+          "acceptedAnswers": [
+            "b"
+          ],
+          "explanation": "D'après le théorème de Pythagore, dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés. \n Dans le triangle KLM rectangle en K, l'hypoténuse est LM. On a donc $LM^2 = KL^2 + KM^2$. \n Pour trouver la longueur LM, on prend la racine carrée : $LM = \\sqrt{KL^2 + KM^2}$.",
+          "topic": "pythagore"
+        },
+        {
+          "id": "2-q5",
+          "category": "Pythagore — calcul de longueur",
+          "difficulty": 3,
+          "statement": "Un triangle ABC est rectangle en A. \nCoté BC mesure 5,6 m et l'un des côtés de l'angle droit mesure 3,5 m.\nQuelle est la longueur de l'autre côté **en mètres, \n arrondie au centimètre près** ?",
+          "answer": "4,37",
+          "acceptedAnswers": [
+            "4.37 m",
+            "4,37 m",
+            "4.37m",
+            "4,37m"
+          ],
+          "explanation": "Avec le théorème de Pythagore, la longueur cherchée vaut $\\sqrt{5{,}6^2-3{,}5^2}=\\sqrt{19{,}11}\\approx4{,}37$ m.",
+          "topic": "pythagore"
+        },
+        {
+          "id": "2-q7",
+          "category": "Pythagore — réciproque",
+          "difficulty": 2,
+          "statement": "Un triangle possède trois côtés de longueurs 3 cm, 5 cm et 6 cm.\nCe triangle est-il rectangle ? (oui ou non)",
+          "answer": "non",
+          "acceptedAnswers": [
+            "non"
+          ],
+          "explanation": "On compare $3^2+5^2=34$ à $6^2=36$. Comme $34\\ne36$, le triangle n'est pas rectangle.",
+          "topic": "pythagore"
+        }
+      ],
+      "topic": "pythagore"
+    }
+  ]
+}

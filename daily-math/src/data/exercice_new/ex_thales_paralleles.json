@@ -1,0 +1,40 @@
+{
+  "quizzes": [
+    {
+      "id": "thales-paralleles-20261211",
+      "topic": "thales-paralleles",
+      "date": "2026-12-11",
+      "title": "Droites parallèles et sécantes",
+      "questions": [
+        {
+          "id": "thales-paralleles-20261211-q1",
+          "topic": "thales-paralleles",
+          "category": "Droites parallèles et sécantes",
+          "difficulty": 1,
+          "statement": "Observe la figure. Les droites (d) et (d′) sont parallèles. Quelle droite est sécante aux deux autres ? Écris son nom sans parenthèses.",
+          "answer": "s",
+          "explanation": "La droite (s) coupe chacune des deux parallèles en un point.",
+          "figure": {
+            "src": "/figures/exercices/paralleles.svg",
+            "alt": "Deux parallèles horizontales d et d′ coupées par s.",
+            "caption": "Figure schématique, non à l’échelle."
+          }
+        },
+        {
+          "id": "thales-paralleles-20261211-q2",
+          "topic": "thales-paralleles",
+          "category": "Droites parallèles et sécantes",
+          "difficulty": 1,
+          "statement": "Dans la figure, (MN) est parallèle à (BC). Quel est le sommet commun aux triangles AMN et ABC ?",
+          "answer": "A",
+          "explanation": "Les deux sécantes (AB) et (AC) se coupent en A, sommet commun des deux triangles.",
+          "figure": {
+            "src": "/figures/exercices/sommet-commun.svg",
+            "alt": "Triangles AMN et ABC, MN parallèle à BC.",
+            "caption": "Figure schématique, non à l’échelle."
+          }
+        }
+      ]
+    }
+  ]
+}

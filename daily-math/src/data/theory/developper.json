@@ -1,0 +1,27 @@
+{
+  "quizzes": [
+    {
+      "id": "developper",
+      "date": "2026-12-06",
+      "title": "Développer une expression",
+      "questions": [
+        {
+          "id": "methode-9",
+          "type": "explanation",
+          "category": "Ouvrir des parenthèses",
+          "difficulty": 0,
+          "statement": "## Développer une expression\n\nPour développer une expression, il faut souvent supprimer les parenthèses. Observe ce qui précède chaque parenthèse et applique la règle correspondante.\n\n### 1. Supprime les parenthèses\n\n**Les trois règles à connaître :**\n\n- **Signe $+$ :** conserve le signe de chaque terme.\n\n$$+(x-3)=x-3$$\n\n- **Signe $-$ :** change le signe de chaque terme.\n\n$$-(x-3)=-x+3$$\n\n- **Facteur :** multiplie chaque terme entre parenthèses par ce facteur, en respectant la règle des signes.\n\n$$3(2x-5)=6x-15$$\n\n$$-2(x+3)=-2x-6$$\n\n**Exemple avec des longueurs :**\n\n$$2(AB+BC)=2AB+2BC$$\n\n### 2. Réduis l'expression\n\nIdentifie les termes avec leurs signes, regroupe-les par familles et réduis chaque famille.\n\n**Attention aux erreurs fréquentes !**\n\n- N'oublie aucun terme lorsque tu distribues.\n\n- Si un signe $-$ précède les parenthèses, change tous les signes à l'intérieur.\n\n- Respecte la règle des signes lors des multiplications.",
+          "answer": "",
+          "explanation": "",
+          "figure": {
+            "src": "/figures/methode-9.svg",
+            "alt": "Le signe plus conserve les signes, le signe moins les inverse, et 3 multiplie 2x et −5.",
+            "caption": "Observe le signe ou le facteur devant les parenthèses."
+          },
+          "topic": "developper"
+        }
+      ],
+      "topic": "developper"
+    }
+  ]
+}

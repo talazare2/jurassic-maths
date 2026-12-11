@@ -1,0 +1,154 @@
+{
+  "quizzes": [
+    {
+      "id": "archive-aires",
+      "title": "Aires — anciens exercices",
+      "date": "",
+      "questions": [
+        {
+          "id": "3-q30",
+          "category": "Calculer une aire",
+          "difficulty": 1,
+          "statement": "Un carré de côté 7 cm. Calcule son aire.\n\nDonne le résultat en cm².",
+          "answer": "49",
+          "explanation": "$7\\times7=49$ cm².",
+          "acceptedAnswers": [
+            "49 cm2",
+            "49 cm^2",
+            "49 cm²"
+          ],
+          "topic": "aires"
+        },
+        {
+          "id": "3-q31",
+          "category": "Calculer une aire",
+          "difficulty": 1,
+          "statement": "Un rectangle de longueur 9 cm et de largeur 4 cm. Calcule son aire.\n\nDonne le résultat en cm².",
+          "answer": "36",
+          "explanation": "$9\\times4=36$ cm².",
+          "acceptedAnswers": [
+            "36 cm2",
+            "36 cm^2",
+            "36 cm²"
+          ],
+          "topic": "aires"
+        },
+        {
+          "id": "3-q34",
+          "category": "Calculer une aire",
+          "difficulty": 2,
+          "statement": "Une figure est composée d’un rectangle de 8 cm sur 5 cm et d’un triangle rectangle dont les deux côtés de l’angle droit mesurent 4 cm et 5 cm. Calcule l’aire totale en cm².",
+          "answer": "50",
+          "explanation": "$8\\times5+(4\\times5)\\div2=40+10=50$ cm².",
+          "acceptedAnswers": [
+            "50 cm2",
+            "50 cm^2",
+            "50 cm²"
+          ],
+          "topic": "aires"
+        },
+        {
+          "id": "4-q30",
+          "category": "Calculer une aire",
+          "difficulty": 1,
+          "statement": "Un carré de côté 7 cm. Calcule son aire.\n\nDonne le résultat en cm².",
+          "answer": "49",
+          "explanation": "$7\\times7=49$ cm².",
+          "acceptedAnswers": [
+            "49 cm2",
+            "49 cm^2",
+            "49 cm²"
+          ],
+          "topic": "aires"
+        },
+        {
+          "id": "4-q31",
+          "category": "Calculer une aire",
+          "difficulty": 1,
+          "statement": "Un rectangle de longueur 9 cm et de largeur 4 cm. Calcule son aire.\n\nDonne le résultat en cm².",
+          "answer": "36",
+          "explanation": "$9\\times4=36$ cm².",
+          "acceptedAnswers": [
+            "36 cm2",
+            "36 cm^2",
+            "36 cm²"
+          ],
+          "topic": "aires"
+        },
+        {
+          "id": "4-q34",
+          "category": "Calculer une aire",
+          "difficulty": 2,
+          "statement": "Une figure est composée d’un rectangle de 8 cm sur 5 cm et d’un triangle rectangle dont les deux côtés de l’angle droit mesurent 4 cm et 5 cm. Calcule l’aire totale en cm².",
+          "answer": "50",
+          "explanation": "$8\\times5+(4\\times5)\\div2=40+10=50$ cm².",
+          "acceptedAnswers": [
+            "50 cm2",
+            "50 cm^2",
+            "50 cm²"
+          ],
+          "topic": "aires"
+        },
+        {
+          "id": "2-q1",
+          "category": "Aires — formule",
+          "difficulty": 1,
+          "statement": "Un rectangle a pour longueur $a$ et pour largeur $b$.\n Sans regarder ta fiche de cours, écris la formule \n qui permet de calculer son aire.",
+          "answer": "a*b",
+          "acceptedAnswers": [
+            "a*b",
+            "ab",
+            "b*a",
+            "ba"
+          ],
+          "explanation": "L'aire du rectangle est le produit de sa longueur par sa largeur : $A=a\\times b$.",
+          "topic": "aires"
+        },
+        {
+          "id": "2-q2",
+          "category": "Aires — rectangle",
+          "difficulty": 1,
+          "statement": "Un rectangle mesure 3 cm de largeur et 5 cm de longueur.\nQuelle est son aire en cm² ? ",
+          "answer": "15",
+          "acceptedAnswers": [
+            "15 cm",
+            "15 cm2",
+            "15 cm^2",
+            "15cm",
+            "15cm2",
+            "15cm^2"
+          ],
+          "explanation": "Aire = $3\\times5=15$ cm².",
+          "topic": "aires"
+        },
+        {
+          "id": "2-q3",
+          "category": "Aires — problème",
+          "difficulty": 2,
+          "statement": "Un terrain de football a une aire de **6 400 m²**. \n On construit une tribune rectangulaire le long du terrain.\nElle mesure 100 m de longueur et 5 m de largeur.\nQuelle est l'aire totale du terrain et de la tribune, en m² ?",
+          "answer": "6900",
+          "acceptedAnswers": [
+            "6900 m",
+            "6900 m2",
+            "6900 m^2",
+            "6900m",
+            "6900m2",
+            "6900m^2"
+          ],
+          "explanation": "La tribune a une aire de $100\\times5=500$ m². L'aire totale est $6400+500=6900$ m².",
+          "topic": "aires"
+        },
+        {
+          "id": "2-q6",
+          "category": "Aires — triangle",
+          "difficulty": 2,
+          "statement": "ABCD est un rectangle dont l'aire est de 16 cm².\nQuelle est l'aire du triangle ABC, en cm² ? ",
+          "answer": "8",
+          "explanation": "La diagonale AC partage le rectangle ABCD en deux triangles de même aire : $16\\div2=8$ cm².",
+          "topic": "aires"
+        }
+      ],
+      "topic": "aires"
+    }
+  ]
+}

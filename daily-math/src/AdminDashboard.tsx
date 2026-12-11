@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import './AdminDashboard.css'
+import {catalog} from './lib/catalog'
 
 type Answer = {
   questionId: string, correct: boolean, answeredAt: string, order: number,
@@ -31,15 +32,15 @@ function dateText(iso: string | null) {
 }
 
 type Page = {id:string;anchor:string;position:'before'|'after';statement:string}
-function PageEditor(){
+function PageEditor({quizKey}: {quizKey:string}){
   const [pages,setPages]=useState<Page[]>([])
   const [questions,setQuestions]=useState<{id:string;statement:string}[]>([])
   const [status,setStatus]=useState('')
   const [ready,setReady]=useState(false)
   const [saving,setSaving]=useState(false)
-  useEffect(()=>{void api('/api/admin/pages').then(d=>{setPages(d.pages);setQuestions(d.questions);setReady(true)}).catch(()=>setStatus('Chargement impossible.'))},[])
+  useEffect(()=>{void api('/api/admin/pages?topic='+encodeURIComponent(quizKey)).then(d=>{setPages(d.pages);setQuestions(d.questions);setReady(true)}).catch(()=>setStatus('Chargement impossible.'))},[quizKey])
   function update(i:number, patch:Partial<Page>){setPages(old=>old.map((p,j)=>i===j?{...p,...patch}:p))}
-  async function save(){setSaving(true);try{await api('/api/admin/pages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pages})});setStatus('Pages enregistrées pour les nouvelles tentatives.')}catch(e){setStatus(String(e))}finally{setSaving(false)}}
+  async function save(){setSaving(true);try{await api('/api/admin/pages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pages,quizKey})});setStatus('Pages enregistrées pour les nouvelles tentatives.')}catch(e){setStatus(String(e))}finally{setSaving(false)}}
   return <section className="admin-card page-editor"><h2>Pages d’explication</h2><p>Insère du texte ou des formules Markdown/LaTeX avant ou après une question. Les tentatives déjà commencées gardent leur version.</p>
     {pages.map((p,i)=><fieldset key={p.id} disabled={saving}><legend>Page {i+1}</legend><select aria-label="Position" value={p.position} onChange={e=>update(i,{position:e.target.value as Page['position']})}><option value="before">Avant</option><option value="after">Après</option></select><select aria-label="Question" value={p.anchor} onChange={e=>update(i,{anchor:e.target.value})}>{questions.map((q,j)=><option key={q.id} value={q.id}>{j+1} — {q.statement.slice(0,75)}</option>)}</select><textarea aria-label="Texte de l’explication" rows={5} value={p.statement} onChange={e=>update(i,{statement:e.target.value})}/><button onClick={()=>setPages(old=>old.filter((_,j)=>j!==i))}>Supprimer</button></fieldset>)}
     <button disabled={!ready||saving||!questions.length} onClick={()=>setPages(old=>[...old,{id:'page-'+crypto.randomUUID(),anchor:questions[0].id,position:'before',statement:''}])}>+ Ajouter une page</button>{' '}<button disabled={!ready||saving} onClick={()=>void save()}>Enregistrer les pages</button><p role="status">{status}</p></section>
@@ -52,6 +53,8 @@ export default function AdminDashboard() {
   const [error, setError] = useState('')
   const [results, setResults] = useState<Results | null>(null)
   const [opened, setOpened] = useState<string | null>(null)
+  const [selectedKey,setSelectedKey]=useState(catalog.find(x=>x.topic)?.key || catalog[0]?.key || '')
+  const [filter,setFilter]=useState('')
 
   const refresh = useCallback(async () => {
     try {
@@ -90,14 +93,15 @@ export default function AdminDashboard() {
     finally { setLoggedIn(false); setResults(null) }
   }
 
-  const attempts = results?.attempts || []
+  const allAttempts = results?.attempts || []
+  const attempts = allAttempts.filter(a=>!filter||a.quizTitle===filter)
   const completed = attempts.filter(a => a.completedAt)
   const devices = new Set(attempts.map(a => a.visitorId)).size
   return (
     <main className="admin-shell">
       <header className="admin-header">
         <div><span className="admin-brand">JURASSIC <strong>MATHS</strong></span><h1>Espace professeur</h1></div>
-        <div className="admin-header-actions"><a href="/">↗ Retour au quiz</a>{loggedIn && <><a href="/test" target="_blank" rel="noopener noreferrer">↗ Mode test</a><button onClick={() => void logout()}>Déconnexion</button></>}</div>
+        <div className="admin-header-actions"><a href="/">↗ Sommaire</a>{loggedIn && <><a href="/admin/test" target="_blank" rel="noopener noreferrer">↗ Mode test</a><button onClick={() => void logout()}>Déconnexion</button></>}</div>
       </header>
       {loggedIn === null ? <p>Chargement…</p> : !loggedIn ? (
         <section className="admin-card admin-login">
@@ -113,7 +117,7 @@ export default function AdminDashboard() {
         </section>
       ) : (
         <>
-          <PageEditor />
+          <section className="admin-card"><label htmlFor="edit-topic">Sujet à modifier : </label><select id="edit-topic" value={selectedKey} onChange={e=>setSelectedKey(e.target.value)}>{catalog.filter(x=>x.section!=='exercice_old' && x.section!=='theory').map(x=><option key={x.key} value={x.key}>{x.quiz.title}</option>)}</select></section><PageEditor key={selectedKey} quizKey={selectedKey}/>
           <section className="admin-stats" aria-label="Résumé des statistiques">
             <div className="admin-card"><span>Tentatives</span><strong>{attempts.length}</strong></div>
             <div className="admin-card"><span>Devoirs terminés</span><strong>{completed.length}</strong></div>
@@ -122,8 +126,8 @@ export default function AdminDashboard() {
           </section>
           <section className="admin-card admin-report">
             <div className="admin-report-head">
-              <div><h2>Résultats du devoir</h2><p>Mis à jour toutes les 20 secondes · Conservation {results?.retentionDays ?? 90} jours</p></div>
-              <div className="admin-report-actions">
+              <div><h2>Résultats des devoirs</h2><p>Mis à jour toutes les 20 secondes · Conservation {results?.retentionDays ?? 90} jours</p></div>
+              <div className="admin-report-actions"><label> Sujet : <select value={filter} onChange={e=>setFilter(e.target.value)}><option value="">Tous les sujets</option>{[...new Set(allAttempts.map(a=>a.quizTitle))].sort().map(t=><option key={t}>{t}</option>)}</select></label>
                 <button onClick={() => void refresh()}>Actualiser</button>
                 <a href="/api/admin/export.csv" className="admin-export">Exporter CSV ↓</a>
               </div>
@@ -131,9 +135,9 @@ export default function AdminDashboard() {
             {error && <p role="alert" className="admin-error">{error}</p>}
             {!attempts.length ? <p>Aucune visite enregistrée pour le moment.</p> : (
               <div className="admin-table-scroll"><table>
-                <thead><tr><th>État</th><th>Début</th><th>Dernière activité</th><th>IP vue</th><th>Navigateur</th><th>Progression</th><th>Score</th><th>Onglets masqués</th><th>Pertes de focus</th><th>Hors quiz</th><th>Détails</th></tr></thead>
+                <thead><tr><th>Sujet</th><th>État</th><th>Début</th><th>Dernière activité</th><th>IP vue</th><th>Navigateur</th><th>Progression</th><th>Score</th><th>Onglets masqués</th><th>Pertes de focus</th><th>Hors quiz</th><th>Détails</th></tr></thead>
                 <tbody>{attempts.map(a => (
-                  <tr key={a.attemptId}>
+                  <tr key={a.attemptId}><td>{a.quizTitle}</td>
                     <td><span className={`admin-pill ${a.completedAt ? 'done' : 'progress'}`}>{a.completedAt ? 'Terminé' : 'En cours'}</span></td>
                     <td>{dateText(a.startedAt)}</td><td>{dateText(a.lastSeenAt)}</td>
                     <td><code>{a.ip}</code></td><td title={a.visitorId}><code>{a.visitorId.slice(0, 8)}…</code></td>

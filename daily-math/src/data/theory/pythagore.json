@@ -1,0 +1,27 @@
+{
+  "quizzes": [
+    {
+      "id": "pythagore",
+      "date": "2026-12-06",
+      "title": "Théorème de Pythagore",
+      "questions": [
+        {
+          "id": "methode-41",
+          "type": "explanation",
+          "category": "Théorème de Pythagore",
+          "difficulty": 0,
+          "statement": "## Théorème de Pythagore\n\nLe théorème de Pythagore permet de calculer la longueur d'un côté d'un triangle rectangle lorsqu'on connaît les longueurs des deux autres côtés.\n\n**Exemple :** Le triangle ABC est rectangle en A. On donne $AB=4$ cm et $BC=5$ cm. Calcule la longueur $AC$.\n\n### 1. Identifie les côtés du triangle\n\n- Vérifie que le triangle est rectangle.\n\n- Repère le sommet de l'angle droit.\n\n- Identifie les deux côtés qui forment l'angle droit : ils se rejoignent au sommet de l'angle droit.\n\n- Identifie l'hypoténuse : c'est le côté opposé à l'angle droit. C'est toujours le côté le plus long du triangle rectangle.\n\n**J'écris :** On sait que le triangle ABC est rectangle en A. Les côtés de l'angle droit sont AB et AC. L'hypoténuse est BC.\n\n### 2. Repère les longueurs connues et l'inconnue\n\n- $AB=4$ cm : côté de l'angle droit, connu.\n\n- $BC=5$ cm : hypoténuse, connue.\n\n- $AC=?$ : côté de l'angle droit, à calculer.\n\n**J'écris :** On connaît $AB=4$ cm et $BC=5$ cm. On cherche la longueur $AC$.\n\n### 3. Applique le théorème de Pythagore\n\nDans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés.\n\n**J'écris :** Le triangle ABC est rectangle en A. D'après le théorème de Pythagore :\n\n$$BC^2=AB^2+AC^2$$\n\nJe vérifie que l'hypoténuse est bien seule dans le membre de gauche et que je n'ai qu'une seule inconnue.\n\n### 4. Isole l'inconnue\n\nOn cherche $AC$. On commence par isoler $AC^2$ en soustrayant $AB^2$ aux deux membres :\n\n$$AC^2=BC^2-AB^2$$\n\nPour passer du carré d'une longueur à la longueur elle-même, on utilise la racine carrée.\n\nOn obtient :\n\n$$AC=\\sqrt{BC^2-AB^2}$$\n\n### 5. Remplace par les valeurs et calcule\n\n**J'écris :**\n\n$$AC=\\sqrt{5^2-4^2}$$\n\n$$AC=\\sqrt{25-16}$$\n\n$$AC=\\sqrt{9}$$\n\n$$\\boxed{AC=3\\text{ cm}}$$\n\n**Je conclus :** La longueur du segment [AC] est égale à 3 cm.\n\n**Je vérifie :**\n\n- $AC<BC$ : le côté calculé est plus court que l'hypoténuse.\n\n- $4^2+3^2=16+9=25=5^2$ : l'égalité de Pythagore est vérifiée.\n\n### Attention aux erreurs fréquentes !\n\n- Vérifie toujours que le triangle est rectangle avant d'appliquer le théorème.\n\n- Ne confonds pas l'hypoténuse et les côtés de l'angle droit.\n\n- Pour calculer l'hypoténuse, on additionne les carrés des deux autres côtés.\n\n- Pour calculer un côté de l'angle droit, on soustrait les carrés : carré de l'hypoténuse moins carré du côté connu.\n\n- La racine carrée porte sur tout le calcul entre ses limites.\n\n- Ne confonds pas $AC=\\sqrt{BC^2-AB^2}$ et $AC=BC-AB$.\n\n- N'oublie pas l'unité de longueur.",
+          "answer": "",
+          "explanation": "",
+          "figure": {
+            "src": "/figures/methode-41.svg",
+            "alt": "Triangle ABC rectangle en A, AB = 4 cm, BC = 5 cm, AC inconnue.",
+            "caption": "L’hypoténuse BC est opposée à l’angle droit."
+          },
+          "topic": "pythagore"
+        }
+      ],
+      "topic": "pythagore"
+    }
+  ]
+}

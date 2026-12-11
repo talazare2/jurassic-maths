@@ -1,0 +1,52 @@
+{
+  "quizzes": [
+    {
+      "id": "fractions",
+      "date": "2026-12-11",
+      "title": "Fractions",
+      "topic": "fractions",
+      "questions": [
+        {
+          "id": "fractions-1",
+          "type": "explanation",
+          "category": "Fractions",
+          "difficulty": 0,
+          "statement": "## 1. Les fractions : définition et fractions égales\nUne fraction est un quotient de deux nombres : le numérateur (en haut) divisé par le\ndénominateur (en bas, qui ne peut jamais être 0).\n\n\n$$\n\\frac{a}{b} = a \\div b \\qquad (b \\neq 0)\n$$\n\n\n\nExemple. Une pizza est coupée en 8 parts égales. Tu en manges 3. Tu as mangé 3/8 de la\npizza : le dénominateur 8 dit en combien de parts on a coupé, le numérateur 3 dit combien\non en prend.\n\nFractions égales. Si on multiplie (ou divise) le numérateur et le dénominateur par le même\nnombre (non nul), on obtient une fraction égale :\n\n\n$$\n\\frac{3}{4} = \\frac{3 \\times 2}{4 \\times 2} = \\frac{6}{8} \\qquad \\frac{12} {18} = \\frac{12 \\div 6}{18 \\div 6} = \\frac{2}{3}\n$$\n\n\n\nSimplifier une fraction, c'est la remplacer par une fraction égale avec des plus petits\nnombres. On divise en haut et en bas par un diviseur commun. Une fraction est\nirréductible quand on ne peut plus la simplifier.\n\nExemple. 18/24 : 18 et 24 sont divisibles par 6, donc 18/24 = 3/4. Et 3/4 est irréductible, car\n3 et 4 n'ont pas de diviseur commun autre que 1.\n\nAstuces de divisibilité.\n\n\n\n\n![ Divisible par | Si… | Exemple ; 2 | le dernier chiffre est pair | 48 ; 3 | la somme des chiffres est divisible par 3 | 123 (1+2+3 = 6) ; 5 | le dernier chiffre est 0 ou 5 | 135 ; 9 | la somme des chiffres est divisible par 9 | 171 (1+7+1 = 9) ; 10 | le dernier chiffre est 0 | 240 ](/figures/tables/fractions-1-table-1.svg)\n\n\n\n\nComparer des fractions. On les met d'abord au même dénominateur, puis on compare les\nnumérateurs. Pour comparer 2/3 et 3/4 : 2/3 = 8/12 et 3/4 = 9/12. Comme 8 < 9, on a 2/3 <\n3/4.",
+          "answer": "",
+          "explanation": "",
+          "topic": "fractions"
+        },
+        {
+          "id": "fractions-2",
+          "type": "explanation",
+          "category": "Fractions",
+          "difficulty": 0,
+          "statement": "## 2. Additionner et soustraire des fractions\nRègle 1 : même dénominateur. On additionne (ou soustrait) les numérateurs et on garde\nle dénominateur.\n\n\n$$\n\\frac{a}{c} + \\frac{b}{c} = \\frac{a+b}{c} \\qquad \\frac{a}{c} - \\frac{b}{c} = \\frac{a-b}{c}\n$$\n\n\n\nExemple. 2/7 + 3/7 = 5/7. Tu as 2 septièmes plus 3 septièmes : cela fait 5 septièmes.\n\nRègle 2 : dénominateurs différents. On commence par les mettre au même\ndénominateur, puis on applique la règle 1.\n\nMéthode en 3 étapes pour 1/6 + 3/4.\n\n1. Chercher un multiple commun de 6 et 4. Multiples de 6 : 6, 12, 18… Multiples de 4 : 4,\n8, 12… Le plus petit multiple commun est 12.\n2. Transformer chaque fraction : 1/6 = 2/12 (× 2 en haut et en bas) et 3/4 = 9/12 (× 3 en\nhaut et en bas).\n3. Additionner : 2/12 + 9/12 = 11/12.\n\nAutre exemple (soustraction). 5/6 − 1/4 = 10/12 − 3/12 = 7/12.\n\nFraction et nombre entier. On écrit l'entier sous forme de fraction : 2 = 2/1 = 6/3. Donc 2 +\n1/3 = 6/3 + 1/3 = 7/3.\n\nPense à simplifier à la fin. 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2.",
+          "answer": "",
+          "explanation": "",
+          "topic": "fractions"
+        },
+        {
+          "id": "fractions-3",
+          "type": "explanation",
+          "category": "Fractions",
+          "difficulty": 0,
+          "statement": "## 3. Multiplier et diviser des fractions\nMultiplication. On multiplie les numérateurs entre eux et les dénominateurs entre eux.\nPas besoin de dénominateur commun.\n\n\n$$\n\\frac{a}{b} \\times \\frac{c}{d} = \\frac{a \\times c}{b \\times d}\n$$\n\n\n\nExemple. 2/3 × 5/7 = (2 × 5)/(3 × 7) = 10/21.\n\nAstuce : simplifier avant de calculer. 4/9 × 3/8 : on voit que 4 et 8 se simplifient (÷ 4) et\nque 3 et 9 se simplifient (÷ 3). On obtient 1/3 × 1/2 = 1/6.\n\nPrendre une fraction d'une quantité. « Prendre 3/4 de 20 » veut dire multiplier : 3/4 × 20 =\n60/4 = 15.\n\nInverse d'un nombre. L'inverse d'une fraction a/b s'obtient en échangeant le haut et le\nbas : c'est b/a. Quand on multiplie un nombre par son inverse, on trouve 1.\n\n\n\n\n\n![ Nombre | Son inverse | Vérification ; 2/5 | 5/2 | 2/5 × 5/2 = 10/10 = 1 ; 7 (= 7/1) | 1/7 | 7 × 1/7 = 1 ; 3/8 | 8/3 | 3/8 × 8/3 = 24/24 = 1 ](/figures/tables/fractions-3-table-2.svg)\n\n\n\n\nDivision. Diviser par une fraction revient à multiplier par son inverse.\n\n\n$$\n\\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c} \\qquad (c \\neq 0)\n$$\n\n\n\nExemple. 3/4 ÷ 5/2 = 3/4 × 2/5 = 6/20 = 3/10.\n\nOrdre des opérations. Les règles sont les mêmes qu'avec les nombres entiers : d'abord\nles parenthèses, puis les multiplications et divisions, enfin les additions et soustractions.\n\nExemple. 1/2 + 1/3 × 3/4 = 1/2 + 3/12 = 1/2 + 1/4 = 2/4 + 1/4 = 3/4.",
+          "answer": "",
+          "explanation": "",
+          "topic": "fractions"
+        },
+        {
+          "id": "fractions-4",
+          "type": "explanation",
+          "category": "Fractions",
+          "difficulty": 0,
+          "statement": "## 7. Erreurs fréquentes\n\n\n\n![ Erreur | Ce qu'il faut faire ; 1/3 + 1/4 = 2/7 | On n'additionne jamais les dénominateurs. Il faut un dénominateur commun : 4/12 + 3/12 = 7/12. ; 2/5 × 3/5 = 6/5 | En multiplication, on multiplie aussi les dénominateurs : 6/25. ; Diviser par une fraction sans retourner | Diviser par c/d, c'est multiplier par d/c. ](/figures/tables/fractions-4-table-3.svg)\n",
+          "answer": "",
+          "explanation": "",
+          "topic": "fractions"
+        }
+      ]
+    }
+  ]
+}

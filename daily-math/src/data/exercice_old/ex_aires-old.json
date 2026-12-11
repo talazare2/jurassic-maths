@@ -1,0 +1,54 @@
+{
+  "quizzes": [
+    {
+      "id": "aires",
+      "date": "2026-12-06",
+      "title": "Calculer une aire",
+      "questions": [
+        {
+          "id": "q30",
+          "category": "Calculer une aire",
+          "difficulty": 1,
+          "statement": "Un carré de côté 7 cm. Calcule son aire.\n\nDonne le résultat en cm².",
+          "answer": "49",
+          "explanation": "$7\\times7=49$ cm².",
+          "acceptedAnswers": [
+            "49 cm2",
+            "49 cm^2",
+            "49 cm²"
+          ],
+          "topic": "aires"
+        },
+        {
+          "id": "q31",
+          "category": "Calculer une aire",
+          "difficulty": 1,
+          "statement": "Un rectangle de longueur 9 cm et de largeur 4 cm. Calcule son aire.\n\nDonne le résultat en cm².",
+          "answer": "36",
+          "explanation": "$9\\times4=36$ cm².",
+          "acceptedAnswers": [
+            "36 cm2",
+            "36 cm^2",
+            "36 cm²"
+          ],
+          "topic": "aires"
+        },
+        {
+          "id": "q34",
+          "category": "Calculer une aire",
+          "difficulty": 2,
+          "statement": "Une figure est composée d’un rectangle de 8 cm sur 5 cm et d’un triangle rectangle dont les deux côtés de l’angle droit mesurent 4 cm et 5 cm. Calcule l’aire totale en cm².",
+          "answer": "50",
+          "explanation": "$8\\times5+(4\\times5)\\div2=40+10=50$ cm².",
+          "acceptedAnswers": [
+            "50 cm2",
+            "50 cm^2",
+            "50 cm²"
+          ],
+          "topic": "aires"
+        }
+      ],
+      "topic": "aires"
+    }
+  ]
+}
